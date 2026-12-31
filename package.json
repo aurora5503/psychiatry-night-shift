@@ -1,0 +1,11 @@
+{
+ "name": "psychiatry-night-shift",
+ "version": "1.0.0",
+ "private": true,
+ "description": "精神科值班夜：給學生和住院醫師的值班教學遊戲",
+ "scripts": {
+  "build": "node src/build.js",
+  "test": "node tests/check.js"
+ },
+ "license": "SEE LICENSE IN README.md"
+}

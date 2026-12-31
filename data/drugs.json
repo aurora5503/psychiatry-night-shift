@@ -1,0 +1,809 @@
+{
+ "formulary": [
+  {
+   "key": "haldol",
+   "short": "Haldol 針劑",
+   "gen": "haloperidol",
+   "form": "針劑 5 mg/ml",
+   "note": ""
+  },
+  {
+   "key": "lorazepam",
+   "short": "lorazepam 針劑",
+   "gen": "lorazepam",
+   "form": "針劑 2 mg/ml",
+   "note": ""
+  },
+  {
+   "key": "biperiden",
+   "short": "biperiden 針劑",
+   "gen": "biperiden",
+   "form": "針劑 5 mg/ml",
+   "note": ""
+  },
+  {
+   "key": "diphen",
+   "short": "diphenhydramine 針劑",
+   "gen": "diphenhydramine",
+   "form": "針劑 30 mg/amp",
+   "note": ""
+  },
+  {
+   "key": "zydis",
+   "short": "olanzapine 口溶錠",
+   "gen": "olanzapine",
+   "form": "口溶錠 5 mg、10 mg",
+   "note": ""
+  },
+  {
+   "key": "diazepam",
+   "short": "diazepam 錠",
+   "gen": "diazepam",
+   "form": "錠劑 5 mg；針劑 10 mg/2 ml",
+   "note": ""
+  },
+  {
+   "key": "midazolam",
+   "short": "midazolam 針劑",
+   "gen": "midazolam",
+   "form": "針劑 5 mg/ml",
+   "note": ""
+  },
+  {
+   "key": "flumazenil",
+   "short": "flumazenil",
+   "gen": "flumazenil",
+   "form": "針劑 0.5 mg/5 ml",
+   "note": ""
+  },
+  {
+   "key": "d50",
+   "short": "50% 葡萄糖",
+   "gen": "glucose",
+   "form": "50% 20 ml/amp（含 10 g）",
+   "note": ""
+  },
+  {
+   "key": "glucagon",
+   "short": "glucagon",
+   "gen": "glucagon",
+   "form": "針劑 1 mg/vial",
+   "note": ""
+  },
+  {
+   "key": "b1",
+   "short": "B1 針劑",
+   "gen": "thiamine",
+   "form": "針劑，單方或複方",
+   "note": "單方不一定有備，先問藥局"
+  },
+  {
+   "key": "lithium",
+   "short": "鋰鹽",
+   "gen": "lithium carbonate",
+   "form": "膠囊 300 mg",
+   "note": ""
+  },
+  {
+   "key": "clozapine",
+   "short": "可致律",
+   "gen": "clozapine",
+   "form": "錠劑 100 mg",
+   "note": ""
+  },
+  {
+   "key": "propranolol",
+   "short": "propranolol",
+   "gen": "propranolol",
+   "form": "錠劑 10 mg",
+   "note": ""
+  },
+  {
+   "key": "cypro",
+   "short": "cyproheptadine",
+   "gen": "cyproheptadine",
+   "form": "錠劑 4 mg；液劑 0.4 mg/ml",
+   "note": ""
+  },
+  {
+   "key": "risperidone",
+   "short": "risperidone",
+   "gen": "risperidone",
+   "form": "錠劑 2 mg；液劑 1 mg/ml",
+   "note": ""
+  },
+  {
+   "key": "alprazolam",
+   "short": "alprazolam",
+   "gen": "alprazolam",
+   "form": "錠劑 0.25 mg；持續錠 0.5 mg",
+   "note": ""
+  },
+  {
+   "key": "estazolam",
+   "short": "estazolam",
+   "gen": "estazolam",
+   "form": "錠劑 2 mg",
+   "note": ""
+  },
+  {
+   "key": "dantrolene",
+   "short": "dantrolene",
+   "gen": "dantrolene",
+   "form": "針劑 20 mg/vial",
+   "note": "不一定有備，問麻醉科或藥局"
+  },
+  {
+   "key": "bromocriptine",
+   "short": "bromocriptine",
+   "gen": "bromocriptine",
+   "form": "口服劑型",
+   "note": "不一定有備，問藥局或加護團隊"
+  },
+  {
+   "key": "linezolid",
+   "short": "linezolid",
+   "gen": "linezolid",
+   "form": "針劑 600 mg/300 ml；錠劑 600 mg",
+   "note": ""
+  }
+ ],
+ "refs": {
+  "beta_med": [
+   "Project BETA 激躁病人醫療評估",
+   "https://pubmed.ncbi.nlm.nih.gov/22461915/"
+  ],
+  "beta_talk": [
+   "Project BETA 口語安撫共識",
+   "https://westjem.com/?p=1160"
+  ],
+  "dm_tw": [
+   "糖尿病學會 2022 指引，低血糖",
+   "https://806.mnd.gov.tw/at-view/uploads/2022/0425-020.pdf#page=137"
+  ],
+  "glucagen": [
+   "昇糖精仿單",
+   "https://www.csh.org.tw/into/pharm/DESC/GLUCA1.pdf"
+  ],
+  "suicide_act": [
+   "自殺防治法施行細則第 13 條，24 小時內通報",
+   "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020220"
+  ],
+  "child_act": [
+   "兒童及少年福利與權益保障法第 53 條",
+   "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050001"
+  ],
+  "nimh_youth": [
+   "NIMH 兒少急診自殺安全評估",
+   "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials/youth-ed/youth-emergency-department-brief-suicide-safety-assessment-guide"
+  ],
+  "nice113": [
+   "NICE CG113 恐慌症 1.3",
+   "https://www.nice.org.uk/guidance/cg113/chapter/1-guidance"
+  ],
+  "msd_hv": [
+   "MSD 手冊 過度換氣",
+   "https://www.msdmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/hyperventilation-syndrome"
+  ],
+  "paperbag": [
+   "Callaham 紙袋呼吸的危險",
+   "https://pubmed.ncbi.nlm.nih.gov/2499228/"
+  ],
+  "asam_stud": [
+   "ASAM／AAAP 興奮劑使用指引",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11105801/"
+  ],
+  "meth_psy": [
+   "甲基安非他命精神病回顧",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5027896"
+  ],
+  "nimh_ed": [
+   "NIMH 成人急診自殺安全評估",
+   "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials/adult-ed/adult-emergency-department-brief-suicide-safety-assessment-guide"
+  ],
+  "va_safety": [
+   "VA 安全計畫",
+   "https://www.mirecc.va.gov/MIRECC/visn19/safety-planning/index.asp"
+  ],
+  "mhra_eps": [
+   "MHRA 急性肌張力異常",
+   "https://cpd.mhra.gov.uk/antipsychotics/CON155606_12"
+  ],
+  "biperiden_l": [
+   "美必定注射液仿單",
+   "https://www.csh.org.tw/into/pharm/DESC/BIPI.pdf"
+  ],
+  "nice192": [
+   "NICE CG192 產後精神病症狀",
+   "https://www.nice.org.uk/guidance/cg192/chapter/recommendations"
+  ],
+  "nice_peri": [
+   "NICE 周產期精神照護",
+   "https://www.nice.org.uk/guidance/qs115/resources/the-perinatal-mental-health-care-pathways-pdf-4844068237"
+  ],
+  "acs2025": [
+   "ACC/AHA 2025 急性冠心症指引",
+   "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009"
+  ],
+  "tw_stemi": [
+   "中華民國心臟學會 STEMI 指引",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355116/"
+  ],
+  "bjcp_ss": [
+   "Chiew、Isbister 血清素毒性處置",
+   "https://doi.org/10.1111/bcp.16152"
+  ],
+  "austin_ss": [
+   "Austin 毒物科 血清素毒性 2024",
+   "https://www.austin.org.au/Assets/Files/Serotonin%20Toxicity%20Guidelines.March2024.pdf"
+  ],
+  "linezolid_l": [
+   "linezolid 注射劑仿單",
+   "https://802.mnd.gov.tw/02/Resource1_1685350621812.pdf"
+  ],
+  "aaep_transfer": [
+   "AAEP 急診精神病人身體評估共識",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5468070/"
+  ],
+  "haldol_l": [
+   "好度注射液仿單",
+   "https://www1.ndmctsgh.edu.tw/pharm/pic/medinsert/005HAL10.pdf"
+  ],
+  "anxicam_l": [
+   "安心平注射液仿單",
+   "https://reg.802.mnd.gov.tw/PhC/images/drug/IANX/Guide1.pdf"
+  ],
+  "zydis_l": [
+   "若寧口溶錠仿單",
+   "https://www.csh.org.tw/into/pharm/DESC/ZYPRZ.pdf"
+  ],
+  "acep23": [
+   "ACEP 2023 嚴重激躁臨床政策",
+   "https://www.acep.org/siteassets/new-pdfs/clinical-policies/severe-agitation-cp.pdf"
+  ],
+  "rcem_abd": [
+   "RCEM 2025 急性行為障礙指引",
+   "https://rcem.ac.uk/wp-content/uploads/2025/05/Acute_Behavioural_Disturbance_in_Emergency_Departments_May2025_V3.pdf"
+  ],
+  "nice_ng10": [
+   "NICE NG10 暴力與攻擊",
+   "https://www.nice.org.uk/guidance/ng10/chapter/Recommendations"
+  ],
+  "mha32": [
+   "精神衛生法第 32 條",
+   "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020030&flno=32"
+  ],
+  "mha33": [
+   "精神衛生法第 33 條",
+   "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020030&flno=33"
+  ],
+  "mha48": [
+   "精神衛生法第 48 條",
+   "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020030&flno=48"
+  ],
+  "mha59": [
+   "精神衛生法第 59 條",
+   "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020030&flno=59"
+  ],
+  "mha60": [
+   "精神衛生法第 60 條",
+   "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020030&flno=60"
+  ],
+  "restraint_reg": [
+   "執行精神疾病病人拘束身體或限制行動自由處置辦法",
+   "https://www.mohw.gov.tw/dl-92523-46897d3e-af96-4d45-a174-2ce18b1502be.html"
+  ],
+  "ng232": [
+   "NICE NG232 頭部外傷",
+   "https://www.nice.org.uk/guidance/ng232/chapter/recommendations"
+  ],
+  "clozaril_l": [
+   "可致律錠仿單",
+   "https://www-ws.gov.taipei/001/Upload/446/relfile/40522/7414976/dad18bf7-acb7-476e-be8b-9a986b24f30f.pdf"
+  ],
+  "extrip": [
+   "EXTRIP 鋰中毒建議",
+   "https://www.extrip-workgroup.org/lithium"
+  ],
+  "lithium_l": [
+   "立定錠仿單（碳酸鋰，同成分）",
+   "https://ksph.kcg.gov.tw/7/dfiles_pdf/Lidin.pdf"
+  ],
+  "bap_cat": [
+   "BAP 緊張症指引 2023",
+   "https://journals.sagepub.com/doi/10.1177/02698811231158232"
+  ],
+  "austin_nms": [
+   "Austin 毒物科 NMS 2025",
+   "https://www.austin.org.au/Assets/Files/NMS_V3_8_2025.pdf"
+  ],
+  "risp_l": [
+   "risperidone 錠仿單",
+   "https://ksph.kcg.gov.tw/7/dfiles_pdf/Apa-Risdol2.pdf"
+  ],
+  "aka_review": [
+   "Pringsheim 靜坐不能評估與治療",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6299189/"
+  ],
+  "aka_drug": [
+   "VA/DoD 2023 思覺失調症指引 p.153",
+   "https://www.healthquality.va.gov/guidelines/MH/scz/VA-DOD-CPG-Schizophrenia-CPG_Finalv231924.pdf#page=153"
+  ],
+  "propranolol_l": [
+   "心律錠仿單",
+   "https://www.cth.org.tw/public/medi_news/1566c51d210912b4d1fc2b490e2c72e9.pdf"
+  ],
+  "vadod_suicide": [
+   "VA/DoD 2024 自殺風險指引",
+   "https://www.healthquality.va.gov/guidelines/MH/srb/VADoD-CPG-Suicide-Risk-Pocket-Card-2024_Final_508.pdf"
+  ],
+  "nice225": [
+   "NICE NG225 自傷照護",
+   "https://www.nice.org.uk/guidance/ng225/resources/selfharm-assessment-management-and-preventing-recurrence-pdf-66143837346757#page=22"
+  ],
+  "asam_aw": [
+   "ASAM 酒精戒斷指引",
+   "https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf"
+  ],
+  "diapin_l": [
+   "當立平錠仿單",
+   "https://ksph.kcg.gov.tw/7/dfiles_pdf/Diapin.pdf"
+  ],
+  "uk_alcohol": [
+   "英國 2025 酒精治療指引 16.9.4",
+   "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/16-alcohol-care-in-acute-hospitals"
+  ],
+  "nice103": [
+   "NICE CG103 譫妄",
+   "https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-35109327290821"
+  ],
+  "patient_autonomy": [
+   "病人自主權利法第 4 條",
+   "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020189"
+  ],
+  "nice108": [
+   "NICE NG108 決定能力",
+   "https://www.nice.org.uk/guidance/ng108/resources/decisionmaking-and-mental-capacity-pdf-66141544670917"
+  ],
+  "nice97": [
+   "NICE NG97 失智激躁 1.7",
+   "https://www.nice.org.uk/guidance/ng97/resources/dementia-assessment-management-and-support-for-people-living-with-dementia-and-their-carers-pdf-1837760199109#page=27"
+  ],
+  "asam_bzd": [
+   "ASAM 2025 BZD 漸減指引",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801/"
+  ],
+  "fda_bzd": [
+   "FDA BZD 安全通告",
+   "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+  ],
+  "cypro_l": [
+   "喜普錠仿單",
+   "https://ksph.kcg.gov.tw/7/dfiles_pdf/Cyproh.pdf"
+  ],
+  "diphen_l": [
+   "diphenhydramine 注射液仿單",
+   "https://reg.802.mnd.gov.tw/PhC/images/drug/IDIPH3/Guide1.pdf"
+  ],
+  "statpearls_dys": [
+   "StatPearls 急性肌張力異常",
+   "https://ncbi.nlm.nih.gov/books/NBK531466"
+  ],
+  "ada26": [
+   "ADA：低血糖",
+   "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic"
+  ],
+  "mhra_nms": [
+   "MHRA：抗精神病藥惡性症候群",
+   "https://cpd.mhra.gov.uk/antipsychotics/CON155606_16/"
+  ],
+  "mhra_dys": [
+   "MHRA：急性肌張力異常",
+   "https://cpd.mhra.gov.uk/antipsychotics/CON155606_12/"
+  ],
+  "medsafe_ser": [
+   "Medsafe：血清素毒性與 NMS",
+   "https://www.medsafe.govt.nz/profs/PUArticles/Dec2012Neuroleptic.htm"
+  ],
+  "mhra_aka": [
+   "MHRA：靜坐不能",
+   "https://cpd.mhra.gov.uk/antipsychotics/CON155606_13/"
+  ],
+  "sps_li": [
+   "NHS SPS：鋰鹽安全監測",
+   "https://sps.nhs.uk/monitorings/lithium-monitoring/"
+  ],
+  "taiwan_cloz": [
+   "臺灣可致律仿單",
+   "https://www-ws.gov.taipei/001/Upload/446/relfile/40522/7414976/dad18bf7-acb7-476e-be8b-9a986b24f30f.pdf"
+  ],
+  "r2del": [
+   "NHS：急性意識混亂",
+   "https://www.nhs.uk/symptoms/confusion/"
+  ],
+  "r2pneum": [
+   "NICE NG250：肺炎",
+   "https://www.nice.org.uk/guidance/ng250"
+  ],
+  "r2risk": [
+   "NIMH：成人急診自殺安全評估",
+   "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials/adult-ed/adult-emergency-department-brief-suicide-safety-assessment-guide"
+  ],
+  "r2neck": [
+   "NHS：頸部疼痛",
+   "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/"
+  ],
+  "r2perin": [
+   "NHS：產後精神病",
+   "https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/"
+  ],
+  "r2mood": [
+   "NHS：產後憂鬱",
+   "https://www.nhs.uk/mental-health/conditions/postnatal-depression/"
+  ],
+  "r2bip": [
+   "NHS：雙相情緒障礙",
+   "https://www.nhs.uk/mental-health/conditions/bipolar-disorder/"
+  ],
+  "r2asam": [
+   "ASAM：酒精戒斷指引",
+   "https://downloads.asam.org/sitefinity-production-blobs/docs/default-source/guidelines/awg-3-20-20.pdf"
+  ]
+ },
+ "meds": {
+  "panic": {
+   "h": "恐慌發作",
+   "rx": [],
+   "dose": "先陪著慢慢吐氣，說清楚這是什麼、會退。多半不用打針，也不用住院。",
+   "watch": "呼吸和血氧。慢下來以後，再問一次有沒有想死。",
+   "avoid": "用紙袋呼吸；用 BZD、抗組織胺或抗精神病藥治療恐慌症",
+   "care": "先做夠排除身體問題的檢查。血氧低、昏倒、胸痛跟以前不一樣，先照胸痛和喘的流程走。",
+   "src": [
+    "nice113",
+    "msd_hv",
+    "paperbag"
+   ]
+  },
+  "stim_bzd": {
+   "h": "安非他命使用後激躁、發燙",
+   "rx": [
+    "diazepam",
+    "lorazepam"
+   ],
+   "dose": "BZD 優先。吞得下的成人：diazepam 5 到 10 mg 口服。吞不下或很燙：急診給 lorazepam 1 到 2 mg 肌注或靜注。",
+   "watch": "體溫、心跳、血壓、呼吸、CK、清醒度。",
+   "avoid": "長時間約束讓他一直掙扎；體溫還高就只打抗精神病藥",
+   "care": "發燙要同時降溫、補點滴、進急救區。疑心、幻覺很厲害時，可以加抗精神病藥。藥退了心情會掉，再問有沒有想死。",
+   "src": [
+    "asam_stud",
+    "diapin_l",
+    "anxicam_l"
+   ]
+  },
+  "d50": {
+   "h": "低血糖、意識改變",
+   "rx": [
+    "d50"
+   ],
+   "dose": "急診給 50% 葡萄糖 20 到 50 ml 靜注（10 到 25 g）。",
+   "watch": "15 分鐘後複測血糖、重問一次問題。看注射處有沒有腫痛。",
+   "avoid": "意識差時由口餵食",
+   "care": "吃 SU 類或打長效胰島素、腎功能差的人，血糖會再掉。至少追 24 到 48 小時，可能要持續滴葡萄糖。",
+   "src": [
+    "dm_tw"
+   ]
+  },
+  "glucagon": {
+   "h": "一時打不上點滴",
+   "rx": [
+    "glucagon"
+   ],
+   "dose": "胰島素引起的嚴重低血糖：1 mg 肌注，同時繼續找血管。",
+   "watch": "10 分鐘沒反應就改靜脈葡萄糖。",
+   "avoid": "嗜鉻細胞瘤、對成分過敏",
+   "care": "很久沒吃、營養差、喝酒引起的低血糖效果較差。",
+   "src": [
+    "glucagen"
+   ]
+  },
+  "biperiden": {
+   "h": "急性肌張力異常",
+   "rx": [
+    "biperiden"
+   ],
+   "dose": "2.5 到 5 mg 肌注或慢速靜注，30 分鐘後可再給一次，一天最多 10 到 20 mg。",
+   "watch": "聲音、吞嚥、呼吸、脖子鬆了沒。",
+   "avoid": "狹角性青光眼、胃腸道狹窄、巨結腸、攝護腺疾病合併可能危險的心搏過速",
+   "care": "老人和容易譫妄、解尿困難的人從低量開始。",
+   "src": [
+    "biperiden_l"
+   ]
+  },
+  "diphen": {
+   "h": "急性肌張力異常的另一個選擇",
+   "rx": [
+    "diphen"
+   ],
+   "dose": "25 到 50 mg 肌注或慢速靜注。",
+   "watch": "呼吸、嗜睡、解尿。",
+   "avoid": "對成分過敏、兒童",
+   "care": "仿單適應症是過敏，這裡是仿單外使用。靜注每分鐘最多 25 mg。老人容易譫妄，從低量開始。",
+   "src": [
+    "statpearls_dys",
+    "diphen_l"
+   ]
+  },
+  "cypro": {
+   "h": "血清素毒性，中重度",
+   "rx": [
+    "cypro"
+   ],
+   "dose": "停藥、降溫後仍有症狀，跟毒物團隊討論：首次 12 mg 口服或由鼻胃管給，之後每 2 小時 2 mg，一天最多 32 mg（仿單外使用）。",
+   "watch": "體溫、陣攣、肌肉僵硬、清醒度。",
+   "avoid": "青光眼、攝護腺肥大、幽門狹窄、氣喘、年老虛弱、哺乳、對 MAOI 敏感",
+   "care": "linezolid 也有 MAOI 作用，給之前先跟藥師對時間。",
+   "src": [
+    "austin_ss",
+    "cypro_l"
+   ]
+  },
+  "diazepam_ss": {
+   "h": "血清素毒性，躁動顫抖",
+   "rx": [
+    "diazepam"
+   ],
+   "dose": "能安全吞嚥的成人：5 mg 口服起。",
+   "watch": "呼吸、清醒度、體溫。",
+   "avoid": "呼吸抑制、重症肌無力、急性狹角性青光眼",
+   "care": "體溫一直往上時先降溫、找重症團隊。",
+   "src": [
+    "austin_ss"
+   ]
+  },
+  "zydis": {
+   "h": "激躁，願意吃藥",
+   "rx": [
+    "zydis"
+   ],
+   "dose": "5 到 10 mg 口溶一次。先看今天已經吃多少，一天合計最多 20 mg。",
+   "watch": "清醒度、血壓、步態，半小時到一小時再看。",
+   "avoid": "狹角性青光眼、對成分過敏、苯酮尿症（含阿斯巴甜）",
+   "care": "失智相關的激躁，仿單不建議使用。老人、低血壓從低量開始。",
+   "src": [
+    "zydis_l"
+   ]
+  },
+  "haldol": {
+   "h": "激躁，有立即危險，口服行不通",
+   "rx": [
+    "haldol"
+   ],
+   "dose": "5 mg 肌注，每小時可再評估重複，一天最多 20 mg。老人 2.5 mg 起，一天最多 10 mg。譫妄一天最多 10 mg，肝功能差起始量減半。",
+   "watch": "前一小時每 15 分鐘看呼吸、血氧、血壓、清醒度。能做心電圖就看 QTc，鉀、鎂低就先矯正。",
+   "avoid": "昏迷、酒精或鎮靜藥造成的抑制、巴金森氏症、路易氏體失智、進行性上眼神經核麻痺、過敏",
+   "care": "只能肌注。有心臟病或還沒做心電圖，先跟急診醫師討論單用 lorazepam。注意脖子歪、眼睛上吊、坐不住。QTc 超過 500 ms 換別的藥。",
+   "src": [
+    "haldol_l",
+    "nice_ng10"
+   ]
+  },
+  "lorazepam_im": {
+   "h": "Haldol 之外加一支",
+   "rx": [
+    "lorazepam",
+    "flumazenil"
+   ],
+   "dose": "1 到 2 mg 肌注，可以單用，或跟 Haldol 5 mg 併用（指引用法，仿單適應症為焦慮狀態）。",
+   "watch": "呼吸、血氧、叫不叫得醒。準備好給氧和 flumazenil；長期吃 BZD 的人用 flumazenil 可能引發抽搐。",
+   "avoid": "急性酒精中毒、昏迷、休克、急性狹角性青光眼、懷孕、哺乳、對 BZD 過敏",
+   "care": "老人、呼吸疾病、用鴉片類藥物的人減量，看緊呼吸。剛吃過 olanzapine 口溶錠，先等藥效，真的要加就把呼吸和血壓看緊。",
+   "src": [
+    "anxicam_l",
+    "acep23",
+    "rcem_abd"
+   ]
+  },
+  "restraint": {
+   "h": "約束",
+   "rx": [],
+   "dose": "安撫和口服都試過，還有立即危險時，由醫師開醫囑、團隊一起做。過程中有人跟他說明。",
+   "watch": "仰躺、頭抬高。看呼吸、意識、手腳循環和皮膚。至少每 2 小時探視評估一次，打過針或喝過酒的人看得更勤。",
+   "avoid": "趴著壓制、壓胸口、拿來省人力或處罰",
+   "care": "紀錄寫方式、理由、起訖時間、多久評估一次。穩定就鬆開，並補跟他說明。低血糖、譫妄等身體原因另依院內規定。",
+   "src": [
+    "mha32",
+    "restraint_reg",
+    "nice_ng10"
+   ]
+  },
+  "alcohol_sed": {
+   "h": "喝了酒又激躁",
+   "rx": [
+    "lorazepam",
+    "haldol"
+   ],
+   "dose": "先看頭、血糖、呼吸。安撫為主。",
+   "watch": "每次叫他都要比上一次清楚。",
+   "avoid": "急性酒精中毒時的 lorazepam 針劑；酒精已造成抑制時的 Haldol",
+   "care": "有立即危險時由急診醫師決定用藥，在有監測的地方給。",
+   "src": [
+    "anxicam_l",
+    "haldol_l",
+    "ng232"
+   ]
+  },
+  "clozapine": {
+   "h": "吃可致律時發燒",
+   "rx": [
+    "clozapine"
+   ],
+   "dose": "前 18 週：WBC 低於 3,000 或 ANC 低於 1,500 立即停。第 19 週起：WBC 低於 2,500 或 ANC 低於 1,000 立即停。",
+   "watch": "停藥後每天驗到恢復。中間區每週至少驗兩次。",
+   "avoid": "停過之後再次使用",
+   "care": "單位 /µL。WBC 降到 2,000 或 ANC 降到 1,000 以下，找血液科。",
+   "src": [
+    "clozaril_l"
+   ]
+  },
+  "lithium_tox": {
+   "h": "鋰鹽中毒",
+   "rx": [
+    "lithium"
+   ],
+   "dose": "停鋰鹽、補液、追濃度。意識變差、抽搐、嚴重心律不整，或濃度高於 4.0 合併腎功能差：找腎臟科談透析。",
+   "watch": "鋰濃度、腎功能、鈉、尿量、心電圖。",
+   "avoid": "等到標準抽血時間才驗",
+   "care": "濃度高於 5.0、明顯混亂，或預估超過 36 小時才會降到 1.0 以下，也要談透析。",
+   "src": [
+    "extrip"
+   ]
+  },
+  "nms_drugs": {
+   "h": "惡性症候群",
+   "rx": [
+    "dantrolene",
+    "bromocriptine"
+   ],
+   "dose": "停抗精神病藥、降溫、補液、轉加護。解藥由加護團隊決定。",
+   "watch": "體溫、僵硬、意識、CK、鉀、腎功能、尿量。",
+   "avoid": "繼續給任何抗精神病藥，包括止吐用的 metoclopramide",
+   "care": "dantrolene 和 bromocriptine 不一定有備，先問麻醉科和藥局。",
+   "src": [
+    "austin_nms",
+    "bap_cat"
+   ]
+  },
+  "propranolol": {
+   "h": "靜坐不能",
+   "rx": [
+    "propranolol"
+   ],
+   "dose": "10 mg 口服，一天兩次起（仿單外使用）。先跟主治談減量或換藥。",
+   "watch": "躺著和站著的血壓、心跳。",
+   "avoid": "氣喘、心因性休克、房室傳導阻斷、明顯心衰竭、竇性心搏過慢",
+   "care": "血壓低或體弱的人先不要。",
+   "src": [
+    "aka_review",
+    "propranolol_l"
+   ]
+  },
+  "mha_steps": {
+   "h": "緊急安置的條件",
+   "rx": [],
+   "dose": "嚴重病人、有傷人或自傷（或有這樣的危險）、專科醫師認為要全日住院、本人拒絕。四項都有時，由地方主管機關指定的機構辦理。",
+   "watch": "期間 7 天。強制鑑定由兩位以上指定專科醫師做，從次日起 3 天內完成。仍需住院而本人拒絕，由指定機構向法院聲請裁定。",
+   "avoid": "病情穩定還留著不放",
+   "care": "跟約束、急診留觀分開處理。先談自願留下。",
+   "src": [
+    "mha59",
+    "mha60",
+    "mha33"
+   ]
+  },
+  "diazepam_aw": {
+   "h": "酒精戒斷",
+   "rx": [
+    "diazepam",
+    "lorazepam"
+   ],
+   "dose": "混亂或吞不好：在有監測的地方靜注，由內科開。清醒、吞得下的成人：diazepam 10 mg 口服起。",
+   "watch": "呼吸、清醒度、心跳、血壓、有沒有抽搐。",
+   "avoid": "呼吸抑制、已經很嗜睡、對 BZD 過敏",
+   "care": "肝功能差、老人改短效並減量。",
+   "src": [
+    "asam_aw",
+    "diapin_l"
+   ]
+  },
+  "thiamine": {
+   "h": "補 B1",
+   "rx": [
+    "b1"
+   ],
+   "dose": "戒斷又營養差，或以前戒斷出過狀況：thiamine 200 到 300 mg 肌注或靜注，一天一次，3 到 5 天。",
+   "watch": "眼球動作、走路、意識。",
+   "avoid": "對製劑過敏",
+   "care": "單方針劑不一定有備，用複方時先問藥局怎麼給。混亂、眼球動作異常或走不穩，當 Wernicke 處理：300 到 500 mg 靜注，一天 3 次，3 到 5 天。",
+   "src": [
+    "uk_alcohol"
+   ]
+  },
+  "lorazepam_cat": {
+   "h": "緊張症的 lorazepam 測試",
+   "rx": [
+    "lorazepam"
+   ],
+   "dose": "1 到 2 mg 慢速靜注或肌注一次。靜注 5 分鐘、肌注 15 分鐘後，用同一份量表再看一次。",
+   "watch": "呼吸、血氧、清醒度。",
+   "avoid": "急性酒精中毒、昏迷、休克、急性狹角性青光眼、懷孕、哺乳、對 BZD 過敏",
+   "care": "先打給主治，旁邊要有人看呼吸。",
+   "src": [
+    "bap_cat",
+    "anxicam_l"
+   ]
+  },
+  "capacity": {
+   "h": "今晚這個決定，他能不能自己做",
+   "rx": [],
+   "dose": "請他用自己的話說：這是什麼、為什麼要做、不做會怎樣、他怎麼選。",
+   "watch": "缺氧、發燒、藥物讓他一時不清楚時，處理完再談一次。",
+   "avoid": "只憑一句不要就寫成無能力",
+   "care": "病歷寫當時的狀況和他的原話。",
+   "src": [
+    "patient_autonomy",
+    "nice108"
+   ]
+  },
+  "bpsd_haldol": {
+   "h": "失智合併激躁",
+   "rx": [
+    "haldol"
+   ],
+   "dose": "先處理痛、尿滯留、便祕、睡眠、看不清楚。很痛苦或會傷到人時，跟主治討論短期低劑量。",
+   "watch": "跌倒、吞嚥、嗜睡、QTc。",
+   "avoid": "路易氏體失智、巴金森氏症用 Haldol",
+   "care": "失智的老人用抗精神病藥，死亡和中風風險會上升。",
+   "src": [
+    "nice97",
+    "haldol_l"
+   ]
+  },
+  "bzd_restart": {
+   "h": "長期 BZD 突然停掉",
+   "rx": [
+    "alprazolam",
+    "diazepam"
+   ],
+   "dose": "原團隊先接回原來的藥，調到症狀穩住。之後要減，每 2 到 4 週減 5 到 10%，兩週內不要超過 25%。",
+   "watch": "呼吸、清醒度、手抖、有沒有抽搐。",
+   "avoid": "嗜睡、呼吸慢、正在用鴉片類藥物時照原單補藥",
+   "care": "alprazolam 的一般錠和持續錠劑量不同，換算先問藥師。肝功能差避開長效藥。抽過或開始譫妄，移到治療室，聯絡轉加護。",
+   "src": [
+    "asam_bzd",
+    "fda_bzd"
+   ]
+  }
+ },
+ "gloss": {
+  "ANC": "嗜中性球數，對抗細菌感染的白血球",
+  "4AT": "四題的譫妄快篩",
+  "BZD": "苯二氮平類鎮靜藥，例如 lorazepam",
+  "陣攣": "推一下腳掌，腳踝自己連續抖動",
+  "靜坐不能": "藥物讓腿停不下來的副作用",
+  "緊張症": "突然不說話、不動，姿勢停住",
+  "譫妄": "突然變混亂，時好時壞，多半有身體原因",
+  "CBC": "全血球計數",
+  "QTc": "心電圖上的一段時間，太長容易心律不整",
+  "B1": "維生素 B1（thiamine）",
+  "CK": "肌肉受損時會升高的酵素",
+  "hs-cTn": "心肌受傷的抽血指標",
+  "linezolid": "一種抗生素，會和抗憂鬱藥起作用",
+  "SSRI": "常用的抗憂鬱藥",
+  "可致律": "clozapine，要定期驗血的抗精神病藥",
+  "緊急安置": "專科醫師評估符合條件、本人拒絕住院時，由指定機構辦理的 7 天程序",
+  "propranolol": "降心跳的藥，也用在靜坐不能",
+  "口溶錠": "放在舌頭上就化開的藥",
+  "Wernicke": "缺 B1 造成的腦病變",
+  "肌張力異常": "肌肉不自主抽緊，脖子或眼球卡住"
+ }
+}
