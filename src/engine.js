@@ -16,7 +16,8 @@ const clock=t=>{const n=(START+Math.round(t))%1440;return String(Math.floor(n/60
 // 地點由 data/hospital.json 帶入
 const PLACE={er:'急診',ward:'病房'};
 const COST={open:1,ask:1,order:1,later:1,talk:3,judge:1,plan:6,pull:2,take:26,note:4,senior:3,retry:5,step:4};
-const travelMin=(from,c)=>from&&from===c.place?2:c.zone==='ward'?(from&&from!==PLACE.ward?7:4):7;
+// 值班室在身心科病房裡面，走過去 1 分鐘；從別棟回來 7 分鐘
+const travelMin=(from,c)=>c.zone==='ward'?(from&&from!==PLACE.ward?7:1):from===c.place?2:7;
 // 抽籤的份量，沒列的是 2
 const OFTEN={suicide:4,afterod:4,panic:4,stim:4,teen:4,escort:3,drunk:2,edaccept:2,postpartum:1,chestpain:1,agitate:1,dystonia:1,serotonin:.6,wardrisk:3,mania:3,leave:3,akathisia:2,cloz:1.5,lithium:1,nms:.7,delirium:4,withdraw:4,refusal:2,dementia:3,bzdoff:2,fallhead:1,catatonia:1};
 // 上一班看過的床，這一班比較少抽到

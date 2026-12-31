@@ -44,6 +44,7 @@ npm test
 
 | 遊戲裡的做法 | 相關病例 |
 |---|---|
+| 值班室在身心科病房裡，走過去 1 分鐘（`src/engine.js` 的 `travelMin`） | 病房各床 |
 | 夜間找主治用電話，主治不到院 | `postpartum`、`leave`、`catatonia` |
 | 病房病人說想自傷：值班醫師評估，每 15 分鐘看一次，必要時進保護室 | `wardrisk` |
 | 急診高自殺風險：請家人陪，或密切觀察 | `suicide`、`afterod` |
