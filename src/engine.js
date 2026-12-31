@@ -4,7 +4,9 @@ const NightShift=(()=>{
 const END=720;
 // 電話裡交代對的事以後，病情變化的速度
 // rush 2＝幾分鐘都會變的床，1＝今晚很急，0＝可以排後面
-const hold=c=>[.01,.12,.6][c.rush],WEIGHT=[2,3,7],CREDIT=[1,.45,.15];
+const hold=c=>[.01,.12,.35][c.rush],WEIGHT=[2,3,5],CREDIT=[1,.75,.45];
+// 扣分：偶爾漏一項扣得少，漏越多扣越重
+const MISS=[0,.06,.18,.42,.6],SLIP=[0,.08,.22,.4],nth=(a,n)=>a[Math.min(n,a.length-1)];
 const pick=(x,v)=>x&&typeof x==='object'&&!Array.isArray(x)&&Array.isArray(x.v)&&Object.keys(x).length===1?x.v[v]:x;
 const deep=(x,v)=>{x=pick(x,v);if(Array.isArray(x))return x.map(y=>deep(y,v));if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=deep(x[k],v);return o;}return x;};
 function rng(seed){let a=(seed>>>0)+0x6D2B79F5;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -33,7 +35,7 @@ function create(cases,seed=0,short=false,avoid=[]){
   seenLast=avoid;const r=rng(seed*7919+13),ids=roster(cases,r,short),by=Object.fromEntries(cases.map(c=>[c.id,c]));
   const S={t:0,at:null,seed,short,cases:{},rec:{},log:[],events:[],focus:null,desk:{returns:0},mood:{},done:0};
   const vers=ids.map(()=>r()<.5?0:1);
-  ids.forEach((id,i)=>{const c=deep(by[id],vers[i]);c.place=c.place||PLACE[c.zone];c.ver=vers[i];if(c.win){c.rush=c.win[0]<=16?2:c.win[0]<=20?1:0;if(c.win[0]<=18)c.win=c.win.map(x=>Math.round(x*1.15));}if(c.talk&&c.talk.when!==undefined&&c.talk.when!==vers[i])delete c.talk;S.cases[id]=c;});
+  ids.forEach((id,i)=>{const c=deep(by[id],vers[i]);c.place=c.place||PLACE[c.zone];c.ver=vers[i];if(c.win){c.rush=c.win[0]<=16?2:c.win[0]<=20?1:0;if(c.win[0]<=18)c.win=c.win.map(x=>Math.round(x*1.3));}if(c.talk&&c.talk.when!==undefined&&c.talk.when!==vers[i])delete c.talk;S.cases[id]=c;});
   // 三波來電。每波裡最急的那通不會第一個響。
   const u=id=>S.cases[id].win?S.cases[id].win[0]:999;
   const ord=shuffle(ids,r).sort((a,b)=>u(a)-u(b)),waves=[[],[],[]];
@@ -146,31 +148,31 @@ function wait(S,to){const n=Math.min(END,to===undefined?nextAt(S):to);if(n<=S.t)
 function quality(S,id){const r=R(S,id),c=C(S,id),w=c.zone==='ward';let q=1;const miss=[],q0=s=>String(s).replace(/[。]$/,''),qt=s=>/^「/.test(s)?s:'「'+q0(s)+'」';
   const add=(k,did,f,auto,rank)=>miss.push({k,did,eff:f.eff,next:f.nx||auto,rank:['J','P'].includes(k)?-1:rank});
   const best=c.plan.o.find(o=>o[2]===1)[0],diag=c.judge.o.find(o=>o[2])[0],say0=c.first.find(o=>o[2]===1)[0];
-  (r.orders||[]).filter(i=>c.first[i][2]!==1).forEach(i=>{q-=.08;add('O','電話裡你先說：'+qt(c.first[i][0]),fb(c,'O',i),'電話裡先說：'+qt(say0),4);});
+  (r.orders||[]).filter(i=>c.first[i][2]!==1).forEach(i=>{q-=.05;add('O','電話裡你先說：'+qt(c.first[i][0]),fb(c,'O',i),'電話裡先說：'+qt(say0),4);});
   if(r.byPhone){c.ask.forEach((a,i)=>{if(!r.asked.includes(i)){q-=.15;add('A','電話裡沒有問：'+qt(a[0]),{eff:'沒問到這句就決定不過去，可能漏掉要親自看的狀況。'},'掛電話以前先問：'+qt(a[0]),3);}});return {q:Math.max(0,q),miss};}
-  const keys=c.look.map((o,i)=>o[3]==='k'?i:-1).filter(i=>i>=0),un=keys.filter(i=>!r.looks.includes(i)&&!(r.known||[]).includes(i));q-=Math.min(.75,.25*un.length);
+  const keys=c.look.map((o,i)=>o[3]==='k'?i:-1).filter(i=>i>=0),un=keys.filter(i=>!r.looks.includes(i)&&!(r.known||[]).includes(i));q-=nth(MISS,un.length);
   if(r.arrive!==null)un.forEach(i=>add('L','沒有做：'+c.look[i][0],fb(c,'L',i),'到床邊先做：'+c.look[i][0],3));
-  r.looks.filter(i=>c.look[i][3]==='t').forEach(i=>{q-=.15;add('t','你做了：'+c.look[i][0].replace(/^先/,''),fb(c,'L',i),'先看病人，再決定。',3);});
-  if(c.talk&&r.talkOk===false)q-=.22;
+  r.looks.filter(i=>c.look[i][3]==='t').forEach(i=>{q-=.06;add('t','你做了：'+c.look[i][0].replace(/^先/,''),fb(c,'L',i),'先看病人，再決定。',3);});
+  if(c.talk&&r.talkOk===false)q-=.12;
   if(c.talk)(r.talkPicks||[]).forEach((i,n)=>{const o=c.talk.rounds[n].o;if(o[i][2]<=0)add('T',(/^「/.test(o[i][0])?'你說：':'安撫時你選：')+o[i][0],fb(c,'T',n+'.'+i),(/^「/.test(o.find(x=>x[2]>0)[0])?'可以說：':'可以這樣做：')+o.find(x=>x[2]>0)[0].replace(/([^。」])$/,'$1。'),4);});
-  const jw=r.judge.filter(i=>!c.judge.o[i][2]);q-=.22*jw.length;jw.forEach(i=>add('J','一開始判斷：'+c.judge.o[i][0],fb(c,'J',i),'先想到：'+diag+'。',2));
-  r.plan.forEach(i=>{const s=c.plan.o[i][2];if(s<.8){q-=.3*(1-s);add('P',(w?'一開始處置：':'一開始建議：')+c.plan.o[i][0].replace(/^建議/,'').trim(),fb(c,'P',i),(w?'改成：':/^建議/.test(best)?'':'建議：')+best+'。',2);}else q-=(1-s)*.4;});
+  const jw=r.judge.filter(i=>!c.judge.o[i][2]);q-=nth(SLIP,jw.length);jw.forEach(i=>add('J','一開始判斷：'+c.judge.o[i][0],fb(c,'J',i),'先想到：'+diag+'。',2));
+  let pw=0;r.plan.forEach(i=>{const s=c.plan.o[i][2];if(s<.8){q-=(pw++?.25:.15)*(1-s);add('P',(w?'一開始處置：':'一開始建議：')+c.plan.o[i][0].replace(/^建議/,'').trim(),fb(c,'P',i),(w?'改成：':/^建議/.test(best)?'':'建議：')+best+'。',2);}else q-=(1-s)*.2;});
   if(c.step&&r.step)c.step.o.forEach((o,i)=>{const on=r.step.includes(i);if(o[1]&&!on){q-=.1;add('S','約束時沒有交代：'+o[0],fb(c,'S',i),'',i<2?1:3);}if(!o[1]&&on){q-=.15;add('S','約束時交代了：'+o[0],fb(c,'S',i),'',1);}});
-  if(c.follow&&r.note&&r.told===false)q-=.15;
-  if(r.pull&&r.pull!=='g'){q-=r.pull==='take'?.25:.2;add('U','你回：'+c.pull.o.find(o=>o[2]===r.pull)[0],fb(c,'U',r.pull),'可以回：'+c.pull.o.find(o=>o[2]==='g')[0],1);}
-  if(r.note){const need=c.note.map((n,i)=>n[1]?i:-1).filter(i=>i>=0),nu=need.filter(i=>!r.note.includes(i)),bad=r.note.filter(i=>!c.note[i][1]),nm=w?'交班':'會診回覆';q-=.08*nu.length+.1*bad.length;
-    const sd=SAID[c.id+c.ver];if(sd&&r.note.includes(sd[0])&&!r.looks.includes(sd[1])&&!r.stage){q-=.1;add('N',nm+'寫了：'+c.note[sd[0]][0]+'，可是你沒問過',{eff:'下一個人會照著相信，不會再問。'},'先問'+sd[2]+'，再把他的話寫下來。',1);}
+  if(c.follow&&r.note&&r.told===false)q-=.08;
+  if(r.pull&&r.pull!=='g'){q-=r.pull==='take'?.18:.15;add('U','你回：'+c.pull.o.find(o=>o[2]===r.pull)[0],fb(c,'U',r.pull),'可以回：'+c.pull.o.find(o=>o[2]==='g')[0],1);}
+  if(r.note){const need=c.note.map((n,i)=>n[1]?i:-1).filter(i=>i>=0),nu=need.filter(i=>!r.note.includes(i)),bad=r.note.filter(i=>!c.note[i][1]),nm=w?'交班':'會診回覆';q-=.04*nu.length+.06*bad.length;
+    const sd=SAID[c.id+c.ver];if(sd&&r.note.includes(sd[0])&&!r.looks.includes(sd[1])&&!r.stage){q-=.05;add('N',nm+'寫了：'+c.note[sd[0]][0]+'，可是你沒問過',{eff:'下一個人會照著相信，不會再問。'},'先問'+sd[2]+'，再把他的話寫下來。',1);}
     nu.forEach(i=>add('N',nm+'沒有寫：'+c.note[i][0],fb(c,'N',i),'把這一項寫進'+nm+'。',c.note[i][2]?1:5));bad.forEach(i=>add('N',nm+'寫了：'+c.note[i][0],fb(c,'N',i),'這一項不要寫，改寫誰在看、什麼時候再評估。',1));}
   const go0=(c.rush===2?'這種電話最急，先去。走不開就在電話裡先說：':'接到電話先說：')+qt(say0),chg=n=>n>=3?c.term:c.stages[Math.max(0,n-1)];
   if(r.arrive===null&&r.stage>=3)add('W','等了 '+(r.end-r.at)+' 分，你沒有到',{eff:chg(3)},r.first===1?'你電話裡交代過了，可是一直沒有人過去。走不開就打回去，請現場醫師先看，拿不準就打給主治。':(c.rush===2?'這種電話最急，要先去。':'')+'真的走不開就打回去問現況，請現場醫師先看，拿不準就打給主治。電話裡先說：'+qt(say0),-1);
   else if(r.arrive!==null&&r.stage){const lateBy=r.arrive-r.at;if(r.stageAt)add('W','等了 '+lateBy+' 分你才到',{eff:'等你的時候，狀況變了。'+chg(r.stageAt)},r.first===1?((r.orders||[]).length>1?'後來改對了，可是慢了。第一通就先說：'+qt(say0)+'，然後早一點過去。':'交代得對，可是這床等不了這麼久。交代完就早一點過去。'):go0+'，再說幾點到。',0);if(r.stage>stageOf(r)&&r.leftFor&&r.phase==='end'&&r.stage-(r.stageAt||0)===1)add('W',clock(r.leftAt||r.left)+' 你先去看也很急的「'+C(S,r.leftFor).title+'」',{eff:'你走了以後，這床又變差。'+chg(r.stage)},'更急的先去是對的，這裡不扣分。走以前當面講誰看著、你＿點回來。',6);else if(r.stage>r.stageAt&&r.left)add('W',clock(r.leftAt||r.left)+' 你看到一半離開'+(r.phase!=='end'?(r.returned?'，後來回去也沒看完':'，沒有再回去'):''),{eff:'你走了以後，狀況又變差。'+chg(r.stage)},'走以前當面講：「我＿點回來。'+(!w?'變差先找現場醫師，再打給我。':['cloz','lithium','nms'].includes(c.id)?'變差先請內科，再打給我。':c.id==='mania'?'他又往前衝，就叫大家一起來，馬上打給我。':'人不要離開她，變差馬上打給我。')+'」時間到就回來。',0);}
   else if(r.arrive!==null&&r.phase!=='end'&&r.stage<3)add('W','到早上還沒看完',{eff:'早班要從頭再問一次，今晚該做的還沒做。'},'先把建議講出來、寫下來，細節再補。',0);
-  if(r.broke){q-=.05;if(!r.stageAt)add('B','說好的時間沒有到',{eff:'他們以為你快到了，就沒有先找別人。'},'走不開就早一點打回去，改時間或先交代要做什麼。',4);}
-  if(r.unneededRestraint)q-=.40;if(r.quizDone&&!r.found)q-=.08;
+  if(r.broke){q-=.03;if(!r.stageAt)add('B','說好的時間沒有到',{eff:'他們以為你快到了，就沒有先找別人。'},'走不開就早一點打回去，改時間或先交代要做什麼。',4);}
+  if(r.unneededRestraint)q-=.6;if(r.quizDone&&!r.found)q-=.05;
   return {q:Math.max(0,q),miss:miss.map((m,i)=>[m.rank,i,m]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])};}
 function result(S){let sw=0,ss=0,tw=0,ts=0;const list=Object.keys(S.rec).sort((a,b)=>S.rec[a].at-S.rec[b].at).map(id=>{const r=R(S,id),c=C(S,id),w=c.win?WEIGHT[c.rush]:1,{q,miss}=quality(S,id);
    const st=r.stage>=3?'lost':r.phase!=='end'?'open':r.stage===2?'severe':r.stage===1?'late':'good';
-   let cr=st==='lost'||st==='open'?0:CREDIT[stageOf(r)]*q;if(st==='open'&&r.safe)cr=.35*q;if(st!=='lost'&&st!=='open'&&r.arrive!==null&&r.plan.some(i=>c.plan.o[i][2]===1)&&(r.judge.some(i=>!c.judge.o[i][2])||r.plan.some(i=>c.plan.o[i][2]<.8)))cr=Math.max(cr,.17);sw+=w;ss+=w*cr;
+   let cr=st==='lost'||st==='open'?0:CREDIT[stageOf(r)]*q;if(st==='open'&&r.safe)cr=.35*q;if(st!=='lost'&&st!=='open'&&r.arrive!==null&&r.plan.some(i=>c.plan.o[i][2]===1)&&(r.judge.some(i=>!c.judge.o[i][2])||r.plan.some(i=>c.plan.o[i][2]<.8)))cr=Math.max(cr,.4*CREDIT[stageOf(r)]);sw+=w;ss+=w*cr;
    if(c.win){tw+=w;const d=(r.arrive===null?END:r.arrive)-r.at,k=c.win[1]*(r.first===1&&!r.broke?3:1.7);if(st!=='lost'&&(st!=='open'||r.safe))ts+=w*Math.max(0,1-d/k);}
    return {id,c,r,st,q,miss,credit:cr,w};});
   return {list,safe:Math.round(100*ss/sw),time:Math.round(100*ts/tw)};}

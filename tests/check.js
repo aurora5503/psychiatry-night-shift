@@ -17,5 +17,5 @@ for(let s=0;s<3000;s++){assert.equal(Object.keys(N.create(cases,s,false).rec).le
 const f=p.join(root,'index.html'),old=fs.readFileSync(f);cp.execFileSync(process.execPath,[p.join(root,'src/build.js')]);const now=fs.readFileSync(f);assert.ok(old.equals(now),'index.html 不是最新的，請重新執行 npm run build');
 assert.ok(!/<script\s+src=|fetch\(|XMLHttpRequest|<audio/i.test(now.toString()),'不可連網');
 const m=require('./simulate.js'),avg=(k,n=200)=>{let t=0;for(let i=0;i<n;i++)t+=m.play(777+i,m.modes[k]).res.safe;return t/n;};
-const good=avg('分流並電話交代'),rnd=avg('隨機順序'),none=avg('整晚放著',20);assert.ok(good>=80&&rnd<=65&&none<=10,'計分失衡 '+[good,rnd,none]);
-console.log('通過：',cases.length,'種狀況；分流並交代',good.toFixed(1),'隨機',rnd.toFixed(1),'放著',none);
+const good=avg('分流並電話交代'),rush=avg('沒看清楚就下結論'),none=avg('整晚放著',20);assert.ok(good>=85&&rush<=50&&none<=10,'計分失衡 '+[good,rush,none]);
+console.log('通過：',cases.length,'種狀況；分流並交代',good.toFixed(1),'沒看清楚',rush.toFixed(1),'放著',none);
