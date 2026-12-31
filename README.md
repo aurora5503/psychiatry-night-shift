@@ -1,6 +1,6 @@
 # 精神科值班夜
 
-給醫學生和住院醫師的網頁遊戲。晚上八點到早上八點，公務手機在你手上：接電話、排先後順序、到床邊看病人、給建議、寫交班。
+給醫學生和住院醫師的網頁遊戲。下午五點到隔天早上八點，公務手機在你手上：接電話、排先後順序、到床邊看病人、給建議、寫交班。
 
 *A browser game (Traditional Chinese) for practising a psychiatry on-call night: triage calls, assess at the bedside, advise, and hand over.*
 

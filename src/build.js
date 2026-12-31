@@ -10,7 +10,7 @@ const html=`<!DOCTYPE html>
 <title>精神科值班夜</title><style>
 ${rd('style.css')}</style></head><body>
 <a class="skip" href="#app">跳到主要內容</a>
-<header><div class="wrap"><button id="home" class="small quiet" data-a="home" hidden>首頁</button><strong id="hd">值班室</strong><span class="clock" id="clock">20:00</span></div><div id="ringbar"></div></header>
+<header><div class="wrap"><button id="home" class="small quiet" data-a="home" hidden>首頁</button><strong id="hd">值班室</strong><span class="clock" id="clock">17:00</span></div><div id="ringbar"></div></header>
 <main id="app"></main><dialog id="dlg"></dialog><div id="live" class="sr" role="status" aria-live="polite"></div>
 <footer><div class="wrap">虛構病例，教學用，非醫院官方教材。走路時間和病情變化速度是遊戲設定。</div></footer>
 <script type="application/json" id="case-data">${J(cases)}</script>

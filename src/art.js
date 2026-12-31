@@ -158,7 +158,7 @@ const art = (function () {
 
   /* ---------- 場景底 ---------- */
   let night = 0; const n2 = v => Math.round(v * 100) / 100;
-  const nightAt = t => t < 180 ? .7 + t / 600 : t < 590 ? 1 : Math.max(0, 1 - (t - 590) / 100);
+  const nightAt = t => t < 0 ? Math.max(.25, .7 + t / 400) : t < 180 ? .7 + t / 600 : t < 590 ? 1 : Math.max(0, 1 - (t - 590) / 100);
   function scene(kind, st, draw, o = {}) {
     const nk = night, dk = uid(), gx = o.gx || 470;
     const w = uid(), g = uid(), nl = uid(), sp = uid();
@@ -308,7 +308,7 @@ const art = (function () {
 
   /* ---------- 值班室桌面 ---------- */
   const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
-  const SKY = [[0, '#4d6384', '#857f92', '#566d78', '#8b7f8e'], [240, '#3e5273', '#6a6d88', '#4a606c', '#70718a'], [500, '#3f5072', '#6f6c88', '#4b5f6d', '#737089'], [590, '#6d6790', '#c39aa0', '#665f7c', '#9b829a'], [650, '#a58aa0', '#efb58c', '#7f6e80', '#b58f94'], [690, '#efb98d', '#ffdca0', '#a98778', '#d8a688'], [720, '#f3c79a', '#ffe7b6', '#b08f7c', '#dfb394']];
+  const SKY = [[-180, '#8290ae', '#f2b48c', '#7b7f8c', '#a58f97'], [-120, '#66749a', '#c9959a', '#66717f', '#94828f'], [-60, '#546a8c', '#94869a', '#5b6c79', '#8d808f'], [0, '#4d6384', '#857f92', '#566d78', '#8b7f8e'], [240, '#3e5273', '#6a6d88', '#4a606c', '#70718a'], [500, '#3f5072', '#6f6c88', '#4b5f6d', '#737089'], [590, '#6d6790', '#c39aa0', '#665f7c', '#9b829a'], [650, '#a58aa0', '#efb58c', '#7f6e80', '#b58f94'], [690, '#efb98d', '#ffdca0', '#a98778', '#d8a688'], [720, '#f3c79a', '#ffe7b6', '#b08f7c', '#dfb394']];
   const skyAt = t => { let i = 0; while (i < SKY.length - 2 && t > SKY[i + 1][0]) i++; const a = SKY[i], b = SKY[i + 1], k = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); return [1, 2, 3, 4].map(j => mix(a[j], b[j], k)); };
   const hhmm = t => { const m = (1200 + Math.round(t)) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 
@@ -321,12 +321,12 @@ const art = (function () {
     far += `V${n(base - h * .42)}Q${n(x + w * .14)} ${n(base - h * .66)} ${n(x + w * .3)} ${n(base - h * .44)}T${n(x + w * .58)} ${n(base - h * .46)}T${n(x + w * .84)} ${n(base - h * .5)}T${x + w} ${n(base - h * .4)}V${base}Z`;
     const mk = t / 720, my = y + h * (.24 + .12 * Math.sin(mk * 3)), mx = x + w * (.8 - .3 * mk);
     let rain = ''; for (let i = 0; i < Math.round(w / 24); i++) rain += `M${n(x + 8 + r() * (w - 16))} ${n(y + 3 + r() * (h - 16))}l-2 7`;
-    const rail = base - 9, tx = x + 20 + ((t * 1.7) % (w - 130));
+    const rail = base - 9, tx = x + 20 + (((t + 180) * 1.7) % (w - 130));
     const tr = `M${n(tx + 6)} ${n(rail - 5.5)}`+'h5m4 0'.repeat(8)+'h5';
     let pier = ''; for (let a = x + 18; a < x + w; a += 62) pier += `M${n(a)} ${rail + 2}V${base}`;
     return `<defs>${grad(ids[0], s1, s2, 1)}${glow(ids[4], '#fff1c0', .9)}<clipPath id="${ids[1]}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs>`
       + `<g clip-path="url(#${ids[1]})">` + R(x, y, w, h, 0, `url(#${ids[0]})`)
-      + (lit > .02 ? E(mx, my, h * .12, h * .12, '#fbd9a0', `opacity="${n(lit)}"`) : '') + (day > .05 ? E(x + w * .72, base - h * (.3 + day * .32), h * 1.1, h * .9, `url(#${ids[4]})`, `opacity="${n(day)}"`) + E(x + w * .72, base - h * (.3 + day * .32), h * .15, h * .15, '#fff3c9', `opacity="${n(day)}"`) : '')
+      + (lit > .02 ? E(mx, my, h * .12, h * .12, '#fbd9a0', `opacity="${n(lit * Math.max(0, Math.min(1, (t + 150) / 60)))}"`) : '') + (day > .05 ? E(x + w * .72, base - h * (.3 + day * .32), h * 1.1, h * .9, `url(#${ids[4]})`, `opacity="${n(day)}"`) + E(x + w * .72, base - h * (.3 + day * .32), h * .15, h * .15, '#fff3c9', `opacity="${n(day)}"`) : '')
       + L(`M${n(x + w * .16)} ${n(y + h * .2)}h${n(w * .09)}M${n(x + w * .2)} ${n(y + h * .28)}h${n(w * .11)}M${n(x + w * .47)} ${n(y + h * .16)}h${n(w * .07)}M${n(x + w * .6)} ${n(y + h * .3)}h${n(w * .13)}M${n(x + w * .84)} ${n(y + h * .18)}h${n(w * .08)}`, mix('#c4a5a6', '#ffe9c8', day), 3, 'opacity=".6"')
       + P(far, hill, 'opacity=".75"') + P(bl, bd) + P(b2, mix(bd, hill, .45)) + (lit > .05 ? L(win, C.amber, 2.2, `opacity="${n(.25 + lit * .7)}"`) : '')
       + L(pier, mix('#8b7f86', '#c79f86', day), 3.4) + R(x, rail, w, 4, 0, mix('#b39c92', '#e2bd97', day)) + R(tx, rail - 9.5, 90, 9.5, 4, mix('#e9a95e', '#f7dfb2', day)) + L(tr, mix('#fff3c4', '#9db7ae', day), 3.6)
@@ -356,7 +356,7 @@ const art = (function () {
   };
   function desk(o) {
     o = o || {}; const clamp = (v, a, b) => Math.max(a, Math.min(b, Math.round(v || 0)));
-    const t = Math.max(0, Math.min(720, +o.t || 0)), notes = clamp(o.notes, 0, 8), cf = clamp(o.coffee, 0, 3), sn = clamp(o.snack, 0, 3), un = clamp(o.unread, 0, 999), ring = !!o.ring, sm = !!o.small;
+    const t = Math.max(-180, Math.min(720, +o.t || 0)), notes = clamp(o.notes, 0, 8), cf = clamp(o.coffee, 0, 3), sn = clamp(o.snack, 0, 3), un = clamp(o.unread, 0, 999), ring = !!o.ring, sm = !!o.small;
     const W = sm ? 375 : 960, H = sm ? 300 : 340, ids = [uid(), uid(), uid(), uid(), uid()], day = Math.max(0, Math.min(1, (t - 600) / 90));
     const top = sm ? 88 : 102, lx = sm ? 330 : 860;
     let b = `<defs>${grad(ids[2], mix('#c58a63', '#dba877', day), mix('#cf9a6b', '#e8bd89', day))}${glow(ids[3], '#ffd993', .8 - day * .3)}</defs>`
@@ -368,8 +368,8 @@ const art = (function () {
     const cap = `值班室桌面，${hhmm(t)}。` + (ring ? `公務手機亮著，來電${un ? ' ' + un + ' 通' : ''}。` : '公務手機放在呼叫簿旁。');
     return svg(W, H, cap, b);
   }
-  const home = () => desk({ t: 0, notes: 0, coffee: 3, snack: 3, unread: 0, ring: false });
-  const homeSmall = () => desk({ t: 0, notes: 0, coffee: 3, snack: 3, unread: 0, ring: false, small: true });
+  const home = () => desk({ t: -180, notes: 0, coffee: 3, snack: 3, unread: 0, ring: false });
+  const homeSmall = () => desk({ t: -180, notes: 0, coffee: 3, snack: 3, unread: 0, ring: false, small: true });
 
   /* ---------- 移動 ---------- */
   function travel(place) {

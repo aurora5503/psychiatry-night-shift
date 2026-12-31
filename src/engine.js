@@ -1,7 +1,8 @@
 'use strict';
 // 值班引擎。畫面按鈕和測試程式用同一套規則。分鐘、變化速度和分數都是遊戲設定。
 const NightShift=(()=>{
-const END=720;
+// 17:00 到隔天 08:00
+const START=1020,END=900,BED=360,DOZE=20;
 // 電話裡交代對的事以後，病情變化的速度
 // rush 2＝幾分鐘都會變的床，1＝今晚很急，0＝可以排後面
 const hold=c=>[.01,.12,.35][c.rush],WEIGHT=[2,3,5],CREDIT=[1,.75,.45];
@@ -11,7 +12,7 @@ const pick=(x,v)=>x&&typeof x==='object'&&!Array.isArray(x)&&Array.isArray(x.v)&
 const deep=(x,v)=>{x=pick(x,v);if(Array.isArray(x))return x.map(y=>deep(y,v));if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=deep(x[k],v);return o;}return x;};
 function rng(seed){let a=(seed>>>0)+0x6D2B79F5;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const clock=t=>{const n=(1200+Math.round(t))%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
+const clock=t=>{const n=(START+Math.round(t))%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
 // 地點由 data/hospital.json 帶入
 const PLACE={er:'急診',ward:'病房'};
 const COST={open:1,ask:1,order:1,later:1,talk:3,judge:1,plan:6,pull:2,take:26,note:4,senior:3,retry:5,step:4};
@@ -33,19 +34,20 @@ function roster(cases,r,short){
 }
 function create(cases,seed=0,short=false,avoid=[]){
   seenLast=avoid;const r=rng(seed*7919+13),ids=roster(cases,r,short),by=Object.fromEntries(cases.map(c=>[c.id,c]));
-  const S={t:0,at:null,seed,short,cases:{},rec:{},log:[],events:[],focus:null,desk:{returns:0},mood:{},done:0};
+  const S={t:0,at:null,seed,short,cases:{},rec:{},log:[],events:[],focus:null,desk:{returns:0},sleep:0,mood:{},done:0};
   const vers=ids.map(()=>r()<.5?0:1);
   ids.forEach((id,i)=>{const c=deep(by[id],vers[i]);c.place=c.place||PLACE[c.zone];c.ver=vers[i];if(c.win){c.rush=c.win[0]<=16?2:c.win[0]<=20?1:0;if(c.win[0]<=18)c.win=c.win.map(x=>Math.round(x*1.3));}if(c.talk&&c.talk.when!==undefined&&c.talk.when!==vers[i])delete c.talk;S.cases[id]=c;});
   // 三波來電。每波裡最急的那通不會第一個響。
   const u=id=>S.cases[id].win?S.cases[id].win[0]:999;
   const ord=shuffle(ids,r).sort((a,b)=>u(a)-u(b)),waves=[[],[],[]];
   ord.forEach((id,i)=>waves[(short?[0,1,0,1]:[0,1,2,1,0,2,0,1])[i]].push(id));
-  // 傍晚的事不放到凌晨，深夜的事不放在八點
+  // 傍晚的事不放到凌晨，深夜的事不放在五點
   if(short){waves[2]=[];}
-  const move=(k,to,ban)=>{waves[k].slice().forEach((id,i)=>{if(!S.cases[id][ban])return;for(const j of to){const n=waves[j].findIndex(x=>!S.cases[x][ban]&&!S.cases[x][ban==='early'?'late':'early']);if(n>=0){[waves[k][i],waves[j][n]]=[waves[j][n],waves[k][i]];return;}}});};
+  const move=(k,to,ban)=>{waves[k].slice().forEach((id,i)=>{if(!S.cases[id][ban])return;for(const j of to){const n=waves[j].findIndex(x=>!S.cases[x][ban]);if(n>=0){[waves[k][i],waves[j][n]]=[waves[j][n],waves[k][i]];return;}}});};
   if(!short)move(2,[1,0],'early');move(0,short?[1]:[1,2],'late');
-  const base=[0,205+Math.floor(r()*30),455+Math.floor(r()*25)];
-  waves.forEach((w,k)=>{if(!w.length)return;w.sort((a,b)=>u(b)-u(a));if(w.length===3&&r()<.4)w.push(w.splice(1,1)[0]);let t=base[k];w.forEach((id,j)=>{t+=j?1+Math.floor(r()*4):0;S.rec[id]=blank(t);});});
+  // 傍晚一波，晚上一波，半夜兩通分開打（01:45 起，隔兩三個小時）。短班的第二波在睡前。
+  const base=[0,(short?330:270)+Math.floor(r()*60),525+Math.floor(r()*60)];
+  waves.forEach((w,k)=>{if(!w.length)return;w.sort((a,b)=>u(b)-u(a));if(w.length===3&&r()<.4)w.push(w.splice(1,1)[0]);let t=base[k];w.forEach((id,j)=>{t+=j?(k===2?130+Math.floor(r()*60):1+Math.floor(r()*4)):0;S.rec[id]=blank(t);});});
   const eligible=shuffle(ids.filter(i=>S.cases[i].keyOpt&&S.cases[i].keyOpt.length>=3&&!S.cases[i].phoneEnd),rng(seed+760));eligible.slice(0,2+(seed%2)).forEach(i=>S.rec[i].quiz=true);
   dispatch(S);return S;
 }
@@ -142,7 +144,7 @@ const canSenior=(S,id)=>!R(S,id).senior||R(S,id).stage>R(S,id).seniorStage;
 function senior(S,id){const r=R(S,id);if(!live(S,id)||r.opened===null||!canSenior(S,id))return false;const again=r.senior;r.senior=true;r.seniorStage=r.stage;tick(S,COST.senior,S.focus);say(S,id,'you',again?'再打給主治，說狀況變了。':r.arrive===null?'打給主治，把電話裡聽到的講一遍。':'打給主治，把目前看到的講一遍。');say(S,id,'senior',again?'「好，那就照剛剛講的先做，旁邊不要離人。再變就請他們先處理，邊做邊打給我。」':C(S,id).senior);return true;}
 // 等待：到下一件會發生的事
 function nextAt(S){const f=[END];for(const id in S.rec){const r=S.rec[id],c=S.cases[id];if(!r.rang)f.push(r.at);if(r.rang&&!r.done&&r.eta!==null&&r.arrive===null&&!r.etaAsked)f.push(r.eta+5);if(r.follow&&r.follow.call&&!r.follow.done)f.push(r.follow.at);if(r.rang&&!r.done&&r.opened===null&&!r.missed)f.push(r.at+14);if(c.win&&r.rang&&!r.done&&!r.safe)f.push(S.t+Math.max(1,Math.ceil((c.win[r.stage]-r.age)/rate(S,id))));}return Math.min(...f.filter(x=>x>S.t),END);}
-function wait(S,to){const n=Math.min(END,to===undefined?nextAt(S):to);if(n<=S.t)return false;S.focus=null;tick(S,n-S.t);return true;}
+function wait(S,to){const n=Math.min(END,to===undefined?nextAt(S):to);if(n<=S.t)return false;const from=Math.max(S.t,BED),rest=to===undefined&&!open(S).length;S.focus=null;tick(S,n-S.t);if(rest)S.sleep+=Math.max(0,S.t-from-DOZE);return true;}
 // 計分：病人安全（結果×看診品質）與時間運用（從來電到有人處理）
 // 每一項：k 種類、did 你做了什麼、eff 對病人的影響、next 下次怎麼做
 function quality(S,id){const r=R(S,id),c=C(S,id),w=c.zone==='ward';let q=1;const miss=[],q0=s=>String(s).replace(/[。]$/,''),qt=s=>/^「/.test(s)?s:'「'+q0(s)+'」';
