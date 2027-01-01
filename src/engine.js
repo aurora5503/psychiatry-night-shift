@@ -65,12 +65,12 @@ function dispatch(S){for(const id in S.rec){const r=S.rec[id],c=S.cases[id];
 function rate(S,id){const r=S.rec[id];const w=r.watch?.5:1;if(r.first===null)return w;if(r.etaAsked)return .8*w;return r.first===1?Math.min(w,hold(S.cases[id])):w;}
 function acute(c,r){if(r.stage!==2)return;
  const fast=(t,resp)=>{c.plan.o[0][0]=t;c.plan.o[0][1]=resp;};
- if(c.id==='dystonia'&&!c.ver){c.keyFind="新出現吸氣喘鳴。";c.keyIndex=0;c.keyOpt=[[c.keyFind,0],...c.keyOpt.filter(x=>x[1]!==0).slice(0,2)];fast('請急診立即顧氣道，同時治療肌張力異常','氣道團隊已到，急診共同處理氣道與肌張力異常，持續監測呼吸。');c.plan.o[1][0]='請氣道團隊立即處理喘鳴，並建議 {diphen} 治療痙攣';c.plan.o[1][1]='急診團隊先處理氣道，同步治療痙攣並監測呼吸。';}
- if(c.id==='delirium')fast('請外科立即處理呼吸與意識急變，查缺氧、藥物與其他急症','外科已在床邊重評氣道、呼吸及循環，核對用藥並追查其他急症。');
- if(c.id==='lithium'&&!c.ver)fast('立即與急救、腎臟團隊評估呼吸及緊急透析','急救團隊先穩定呼吸循環，腎臟科當下評估體外清除治療，持續追鋰濃度、腎功能和電解質。');
- if(c.id==='catatonia')fast('缺氧先顧氣道和呼吸，穩定後再評估試藥','原團隊先處理嗆咳和缺氧；氣道、呼吸穩定後，再打給主治談試藥。');
- if(c.id==='chestpain')fast('急診先處理低血壓，同步追心電圖及心肌指標','急診啟動急症處置，心臟團隊已收到胸痛經過及首張心電圖。');
- if(c.id==='drunk'&&!c.ver)fast('先請急診保護氣道、頸部，穩定後緊急影像','急診在床邊處理氣道、呼吸與循環，同步安排創傷評估。');
+ if(c.id==='dystonia'&&!c.ver){c.keyFind="他吸氣開始有喘鳴聲。";c.keyIndex=0;c.keyOpt=[[c.keyFind,0],...c.keyOpt.filter(x=>x[1]!==0).slice(0,2)];fast('請急診馬上顧氣道，同時打解痙攣的針','氣道團隊到了，跟急診一起顧氣道，針也打了，呼吸一直看著。');c.plan.o[1][0]='請氣道團隊馬上處理喘鳴，建議打 {diphen}';c.plan.o[1][1]='急診先顧氣道，同時打針解痙攣，呼吸一直看著。';}
+ if(c.id==='delirium')fast('請外科馬上處理呼吸，查缺氧和昨晚的藥','外科在床邊顧呼吸、量血壓，也把昨晚到今天的藥再對一次。');
+ if(c.id==='lithium'&&!c.ver)fast('馬上叫急救和腎臟科，顧呼吸、談緊急透析','急救團隊先穩住呼吸和血壓，腎臟科評估洗腎，鋰濃度、腎功能和電解質繼續追。');
+ if(c.id==='catatonia')fast('先處理缺氧、顧呼吸，穩了再談試藥','內科先抽痰、給氧氣。呼吸穩了，你再打給主治談試藥。');
+ if(c.id==='chestpain')fast('請急診先處理低血壓，心電圖和抽血同時追','急診開始急救，胸痛的經過和第一張心電圖都給心臟科了。');
+ if(c.id==='drunk'&&!c.ver)fast('先請急診顧呼吸、固定脖子，穩了馬上照 CT','急診在床邊顧呼吸和血壓，CT 也聯絡好了。');
  }
 function tick(S,min,attend){const to=Math.min(END,S.t+min);while(S.t<to){S.t++;
   for(const id in S.rec){const r=S.rec[id],c=S.cases[id];if(!c.win||!r.rang||r.done||r.safe||id===attend||r.at>=S.t)continue;
