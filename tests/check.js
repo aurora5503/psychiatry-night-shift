@@ -6,7 +6,7 @@ assert.equal(new Set(cases.map(c=>c.id)).size,cases.length,'id 重複');
 for(const c0 of cases)for(const v of [0,1]){const c=N.deep(c0,v),k=c.id+(v?' B':' A');
  assert.ok(['er','ward','cons'].includes(c.zone),k+' zone');assert.ok(c.title&&c.call&&c.tag,k+' 缺標題或來電');
  one(c.first,o=>o[2]===1,k+' first');one(c.judge.o,o=>o[2]===1,k+' judge');assert.ok(c.plan.o.some(o=>o[2]===1),k+' plan');
- one(c.keyOpt,o=>o[1]===c.keyIndex,k+' keyOpt');if(c.pull)one(c.pull.o,o=>o[2]==='g',k+' pull');
+ one(c.keyOpt,o=>o[1]===c.keyIndex,k+' keyOpt');if(c.pull)assert.ok(c.pull.o.some(o=>o[2]==='g')&&c.pull.o.some(o=>o[2]!=='g'),k+' pull');
  if(c.talk)c.talk.rounds.forEach((r,i)=>assert.ok(r.o.some(o=>o[2]>0),k+' talk '+i));
  assert.ok(c.look.some(o=>o[3]==='k'),k+' look');assert.ok(c.note.some(o=>o[1]),k+' note');
  for(const m of c.meds)assert.ok(db.meds[m],k+' 藥卡 '+m);for(const r of c.refs)assert.ok(db.refs[r],k+' 出處 '+r);

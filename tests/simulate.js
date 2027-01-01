@@ -13,7 +13,7 @@ function work(S,id,m){if(m.len)return blind(S,id,m);const c=S.cases[id],r=S.rec[
   else if(r.phase==='talk'){const o=c.talk.rounds[r.talk].o;let i=best(o,x=>x[2]);if(m.restrain){const j=o.findIndex(x=>x[3]==='r');if(j>=0)i=j;}if(m.soothe){const j=o.findIndex((x)=>x[3]==='s');if(j>=0)i=j;}if(m.rush)i=o.findIndex(x=>x[2]<0);N.talk(S,id,i);}
   else if(r.phase==='judge'){const o=c.judge.o;let i=best(o,x=>x[2]);if(m.rush&&r.judge.length<2)i=o.findIndex((x,j)=>!x[2]&&!r.judge.includes(j));if(m.restrain&&!r.judge.length){const j=o.findIndex(x=>x[3]==='r');if(j>=0)i=j;}N.judge(S,id,i);}
   else if(r.phase==='plan'){const o=c.plan.o;let i=best(o,x=>x[2]);const w=t=>{const j=o.findIndex((x,k)=>x[3]===t&&x[2]<.8&&!r.plan.includes(k));if(j>=0)i=j;};if(m.restrain)w('r');if(m.soothe)w('s');if(m.rush&&r.plan.length<2){const j=o.findIndex((x,k)=>x[2]<.8&&!r.plan.includes(k));if(j>=0)i=j;}N.plan(S,id,i);}
-  else if(r.phase==='pull')N.pull(S,id,c.pull.o.findIndex(x=>x[2]===(m.take?'take':m.rush?'off':'g')));
+  else if(r.phase==='pull'){const w=m.take?'take':m.rush?'off':'g',i=c.pull.o.findIndex(x=>x[2]===w);N.pull(S,id,i<0?c.pull.o.findIndex(x=>x[2]!=='g'):i);}
   else if(r.phase==='note')N.note(S,id,m.rush?[c.note.length-1]:c.note.map((x,i)=>x[1]?i:-1).filter(i=>i>=0));
   if(m.triage||m.first)for(const o of N.open(S))if(S.rec[o].opened===null){N.answer(S,o);phone(S,o,m);}
 }}
