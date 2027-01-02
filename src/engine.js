@@ -116,13 +116,15 @@ function leave(S){if(S.focus===null)return false;const id=S.focus;watch(S,id);R(
 function desk(S){S.focus=null;if(S.at!==null){S.at=null;S.desk.returns++;tick(S,3);}return true;}
 const here=(S,id)=>live(S,id)&&S.focus===id;
 function look(S,id,i){const r=R(S,id),c=C(S,id),o=c.look[i];if(!here(S,id)||r.phase!=='look'||r.looks.includes(i))return false;r.looks.push(i);tick(S,o[1],id);
-  const w=c.worse,alt=w&&r.stage?(r.stage===2&&w[2]&&w[2][i])||(w[1]&&w[1][i]):0,x=alt||o[2],body=typeof x==='string'?{txt:x}:x;say(S,id,'you',o[0]);say(S,id,o[3]==='t'?'warn':'see',body.t!==undefined?body.t:body.txt,{doc:body.doc,...why(c,'L',i,o[3]==='t')});return true;}
-function assessPhase(r){return r.quiz&&!r.quizDone?'finding':'judge';}
-function finding(S,id,i){const r=R(S,id),c=C(S,id);if(!here(S,id)||r.phase!=='finding'||!c.keyOpt[i])return false;const o=c.keyOpt[i];r.quizDone=true;r.found=o[1]===c.keyIndex;say(S,id,r.found?'see':'warn','床邊重點：'+c.keyFind);r.phase='judge';return true;}
-function next(S,id){const r=R(S,id),c=C(S,id);if(!here(S,id)||r.phase!=='look')return false;r.phase=c.talk&&!r.talkDone&&!(r.stage===2&&c.worse&&c.worse.skip2)?'talk':assessPhase(r);return true;}
+  const w=c.worse,alt=w&&r.stage?(r.stage===2&&w[2]&&w[2][i])||(w[1]&&w[1][i]):0;if(alt)(r.alt=r.alt||[]).push(i);const x=alt||o[2],body=typeof x==='string'?{txt:x}:x;say(S,id,'you',o[0]);say(S,id,o[3]==='t'?'warn':'see',body.t!==undefined?body.t:body.txt,{doc:body.doc,...why(c,'L',i,o[3]==='t')});return true;}
+// 床邊重點只列看過的發現；沒看到最關鍵的、看過不到兩項、或人已經很急，就不出這題
+function found(S,id){const r=R(S,id),c=C(S,id);return (c.keyOpt||[]).map((x,i)=>r.looks.includes(x[1])&&!(r.alt||[]).includes(x[1])?i:-1).filter(i=>i>=0);}
+function assessPhase(S,id){const r=R(S,id),c=C(S,id);if(!r.quiz||r.quizDone||r.stage===2)return 'judge';const a=found(S,id);return a.length>=2&&a.some(i=>c.keyOpt[i][1]===c.keyIndex)?'finding':'judge';}
+function finding(S,id,i){const r=R(S,id),c=C(S,id);if(!here(S,id)||r.phase!=='finding'||!found(S,id).includes(i))return false;const o=c.keyOpt[i];r.quizDone=true;r.found=o[1]===c.keyIndex;r.foundTxt=o[0];say(S,id,'see','你選的重點：'+o[0]);r.phase='judge';return true;}
+function next(S,id){const r=R(S,id),c=C(S,id);if(!here(S,id)||r.phase!=='look')return false;r.phase=c.talk&&!r.talkDone&&!(r.stage===2&&c.worse&&c.worse.skip2)?'talk':assessPhase(S,id);return true;}
 function talk(S,id,i){const r=R(S,id),c=C(S,id);if(!here(S,id)||r.phase!=='talk')return false;const o=c.talk.rounds[r.talk].o[i];if(o[3]==='r'&&o[2]<0)r.unneededRestraint=true;r.talkPicks=(r.talkPicks||[]).concat(i);tick(S,COST.talk,id);
   say(S,id,'pt',c.talk.rounds[r.talk].p);say(S,id,'you',o[0]);say(S,id,o[2]>0?'see':'warn',o[1],why(c,'T',r.talk+'.'+i,o[2]<=0));r.talkScore+=o[2]>0?1:0;r.talk++;
-  if(r.talk>=c.talk.rounds.length){const good=r.talkScore===c.talk.rounds.length;r.talkOk=good;say(S,id,good?'see':'warn',good?c.talk.ok:c.talk.bad);if(!good)tick(S,COST.retry,id);r.phase=assessPhase(r);r.talkDone=true;}return true;}
+  if(r.talk>=c.talk.rounds.length){const good=r.talkScore===c.talk.rounds.length;r.talkOk=good;say(S,id,good?'see':'warn',good?c.talk.ok:c.talk.bad);if(!good)tick(S,COST.retry,id);r.phase=assessPhase(S,id);r.talkDone=true;}return true;}
 // 判斷前想再看一眼
 function back(S,id){const r=R(S,id),c=C(S,id);if(!here(S,id)||r.phase!=='judge'||r.looks.length>=c.look.length)return false;r.phase='look';return true;}
 function judge(S,id,i){const r=R(S,id),c=C(S,id),o=c.judge.o[i];if(!here(S,id)||r.phase!=='judge'||r.judge.includes(i))return false;r.judge.push(i);tick(S,o[2]?COST.judge:COST.retry,id);say(S,id,'you',o[0]);say(S,id,o[2]?'see':'warn',o[1],why(c,'J',i,!o[2]));if(o[2]){r.phase='plan';}return true;}
@@ -171,7 +173,7 @@ function quality(S,id){const r=R(S,id),c=C(S,id),w=c.zone==='ward';let q=1;const
   else if(r.arrive!==null&&r.stage){const lateBy=r.arrive-r.at;if(r.stageAt)add('W','等了 '+lateBy+' 分你才到',{eff:'等你的時候，狀況變了。'+chg(r.stageAt)},r.first===1?((r.orders||[]).length>1?'後來改對了，可是慢了。第一通就先說：'+qt(say0)+'，然後早一點過去。':'交代得對，可是這床等不了這麼久。交代完就早一點過去。'):go0+'，再說幾點到。',0);if(r.stage>stageOf(r)&&r.leftFor&&r.phase==='end'&&r.stage-(r.stageAt||0)===1)add('W',clock(r.leftAt||r.left)+' 你先去看也很急的「'+C(S,r.leftFor).title+'」',{eff:'你走了以後，這床又變差。'+chg(r.stage)},'更急的先去是對的，這裡不扣分。走以前當面講誰看著、你＿點回來。',6);else if(r.stage>r.stageAt&&r.left)add('W',clock(r.leftAt||r.left)+' 你看到一半離開'+(r.phase!=='end'?(r.returned?'，後來回去也沒看完':'，沒有再回去'):''),{eff:'你走了以後，狀況又變差。'+chg(r.stage)},'走以前當面講：「我＿點回來。'+(!w?'變差先找現場醫師，再打給我。':['cloz','lithium','nms'].includes(c.id)?'變差先請內科，再打給我。':c.id==='mania'?'他又往前衝，就叫大家一起來，馬上打給我。':'人不要離開她，變差馬上打給我。')+'」時間到就回來。',0);}
   else if(r.arrive!==null&&r.phase!=='end'&&r.stage<3)add('W','到早上還沒看完',{eff:'早班要從頭再問一次，今晚該做的還沒做。'},'先把建議講出來、寫下來，細節再補。',0);
   if(r.broke){q-=.03;if(!r.stageAt)add('B','說好的時間沒有到',{eff:'他們以為你快到了，就沒有先找別人。'},'走不開就早一點打回去，改時間或先交代要做什麼。',4);}
-  if(r.unneededRestraint)q-=.6;if(r.quizDone&&!r.found)q-=.05;
+  if(r.unneededRestraint)q-=.6;if(r.quizDone&&!r.found){q-=.05;add('K','最關鍵的發現，你選了：'+r.foundTxt,{eff:c.keyFind},'',3);}
   return {q:Math.max(0,q),miss:miss.map((m,i)=>[m.rank,i,m]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])};}
 function result(S){let sw=0,ss=0,tw=0,ts=0;const list=Object.keys(S.rec).sort((a,b)=>S.rec[a].at-S.rec[b].at).map(id=>{const r=R(S,id),c=C(S,id),w=c.win?WEIGHT[c.rush]:1,{q,miss}=quality(S,id);
    const st=r.stage>=3?'lost':r.phase!=='end'?'open':r.stage===2?'severe':r.stage===1?'late':'good';
@@ -179,6 +181,6 @@ function result(S){let sw=0,ss=0,tw=0,ts=0;const list=Object.keys(S.rec).sort((a
    if(c.win){tw+=w;const d=(r.arrive===null?END:r.arrive)-r.at,k=c.win[1]*(r.first===1&&!r.broke?3:1.7);if(st!=='lost'&&(st!=='open'||r.safe))ts+=w*Math.max(0,1-d/k);}
    return {id,c,r,st,q,miss,credit:cr,w};});
   return {list,safe:Math.round(100*ss/sw),time:Math.round(100*ts/tw)};}
-return {END,hold,create,answer,ask,order,later,go,leave,desk,look,next,finding,talk,judge,back,plan,step,pull,note,senior,canSenior,wait,nextAt,open,result,quality,clock,travelMin,rng,shuffle,deep,PLACE,COST};
+return {END,hold,create,answer,ask,order,later,go,leave,desk,look,next,finding,found,talk,judge,back,plan,step,pull,note,senior,canSenior,wait,nextAt,open,result,quality,clock,travelMin,rng,shuffle,deep,PLACE,COST};
 })();
 if(typeof module!=='undefined')module.exports=NightShift;

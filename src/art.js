@@ -189,9 +189,9 @@ const art = (function () {
   let seen = false; // 這一床的體溫或血氧量過沒有
   const tm = x => seen ? x : '', tc = x => seen ? '體溫計顯示 ' + x : '體溫計放在旁邊';
   const S = {
-    agitate: (s, v) => ['table', pick(s, ['便當還沒動，血糖機放在床邊。', '毛巾濕了一塊，血糖機放在床邊。', '血糖機顯示 102，便當吃了幾口。']), () =>
-      G(338, 116, 1.05, bento(s === 2), -5) + G(s === 2 ? 350 : 340, 204, 1, sticks(), s === 2 ? 4 : -4) + G(528, 126, 1.08, meter(['', '', '102'][s]), 6)
-      + (s === 1 ? G(188, 150, .72, towel('crumple')) : s === 2 ? G(190, 140, .82, cup({ f: .5 })) : v ? G(188, 144, .8, medBag(), -6) : '')],
+    agitate: (s, v) => ['table', pick(s, ['便當放在桌上，旁邊有杯水。', '毛巾濕了一塊，水還沒喝。', '便當吃了幾口，水喝了一半。']), () =>
+      G(338, 116, 1.05, bento(s === 2), -5) + G(s === 2 ? 350 : 340, 204, 1, sticks(), s === 2 ? 4 : -4) + (s === 2 ? '' : G(528, 134, .82, cup({ f: .9 })))
+      + (s === 1 ? G(188, 150, .72, towel('crumple')) : s === 2 ? G(190, 140, .82, cup({ f: .5 })) : '')],
     suicide: (s) => ['floor', pick(s, ['椅子空著，桌上的紙杯還滿著。', '椅子拉開了，紙杯還滿著。', '兩張椅子併在一起，桌上有兩杯熱茶。']), () =>
       (s === 2 ? G(150, 146, .98, chair()) + G(272, 146, .98, chair({ c: C.rose })) + G(150, 118, .62, paperBag()) : s === 1 ? Turn(120, 160, 1.12, chair(), 9) : G(170, 146, 1.05, chair()))
       + G(480, 158, 1.05, table(250)) + G(s === 2 ? 560 : 420, 108, .66, paperCup(s === 2)) + (s === 2 ? G(516, 110, .66, paperCup(true)) + G(432, 112, .7, tissueBox()) : G(530, 110, .72, tissueBox()))],
@@ -208,19 +208,19 @@ const art = (function () {
     teen: (s, v) => ['floor', pick(s, ['三張椅子排得很開，書包放在地上。', '椅子推歪了，書包倒在一旁。', '兩張椅子靠在一起，桌上有熱茶和書包。']), () =>
       s === 2 ? G(130, 146, 1, chair()) + G(248, 146, 1, chair({ c: C.rose })) + G(480, 158, 1.05, table(270)) + G(420, 110, .72, paperCup(1)) + G(480, 110, .72, paperCup(1)) + G(562, 88, .8, pack(v ? '#8fa9b8' : '#d99f86'))
         : (s === 1 ? Turn(110, 158, 1.05, chair(), 10) : G(120, 146, 1.02, chair())) + G(330, 146, 1.02, chair({ c: C.rose })) + G(540, 146, 1.02, chair({ c: C.terraL })) + G(s ? 236 : 216, s ? 206 : 196, .85, pack(v ? '#8fa9b8' : '#d99f86'), s ? 74 : 0)],
-    dystonia: (s, v) => ['bed', pick(s, [v ? '枕頭歪一邊，兩包藥袋旁有杯插吸管的水。' : '枕頭歪一邊，藥袋旁有杯插吸管的水。', '枕頭快滑下床，水灑出來，紙巾揉成團。', '枕頭擺正，被子拉平，水喝了半杯。']), () =>
+    dystonia: (s, v) => ['bed', pick(s, ['枕頭歪一邊，藥袋旁有杯插吸管的水。', '枕頭快滑下床，水灑出來，紙巾揉成團。', '枕頭擺正，被子拉平，水喝了半杯。']), () =>
       (s === 2 ? bedding('smooth', C.tealM) : G(s ? 104 : 132, s ? 74 : 58, .95, pillow(), s ? -38 : -20) + G(181, 172, 1, blanket(296, 100, C.tealM)))
-      + (s === 1 ? G(524, 204, .75, puddle()) + G(500, 174, .8, cup({ f: .9, straw: 1 })) + G(424, 96, .85, tissues(4)) : G(s === 2 ? 450 : v ? 468 : 540, s === 2 ? 170 : 186, .86, cup({ f: s ? .35 : 1, straw: 1 })))
-      + (s === 1 ? G(570, 76, .64, medBag(), 6) + (v ? G(500, 72, .62, medBag(C.terra), -5) : '') : G(s === 2 ? 540 : 440, s === 2 ? 106 : 92, .82, medBag(), -5) + (v ? (s === 2 ? '' : G(546, 94, .76, medBag(C.terra), 6)) : ''))],
+      + (s === 1 ? G(524, 204, .75, puddle()) + G(500, 174, .8, cup({ f: .9, straw: 1 })) + G(424, 96, .85, tissues(4)) : G(s === 2 ? 450 : 540, s === 2 ? 170 : 186, .86, cup({ f: s ? .35 : 1, straw: 1 })))
+      + (s === 1 ? G(570, 76, .64, medBag(), 6) : G(s === 2 ? 540 : 440, s === 2 ? 106 : 92, .82, medBag(), -5))],
     postpartum: (s) => ['floor', pick(s, ['椅子空著，桌上有圍兜和小毯子。', '媽媽手冊攤在地上，拖鞋歪在門邊。', '媽媽手冊和圍兜放好了，小燈亮著。']), (nl) =>
       (s === 1 ? R(520, 0, 96, 96, 4, '#c99a70') + R(530, 0, 76, 96, 2, '#e3b98b') + E(594, 52, 4.5, 4.5, C.edge) + Turn(170, 146, 1.05, chair({ c: C.rose }), -7) + G(336, 200, .82, handbook(1), -8) + G(562, 146, .74, slippers('askew', C.rose), 10)
         : G(190, 146, 1.1, chair({ c: C.rose })) + (s === 2 ? G(190, 112, .62, handbook(0), -4) : '') + G(460, 158, 1.05, table(260)) + (s === 2 ? G(546, 116, .85, nightLight(nl)) + G(384, 112, .66, bib()) + G(462, 118, .75, cupLid()) : G(400, 112, .72, bib(), -14) + G(510, 126, .72, folded('#f0cda4'))))],
     chestpain: (s, v) => [s ? 'table' : 'floor', pick(s, ['外套搭在椅背，心電圖紙放在床邊桌上。', '心電圖攤開了，外套堆在旁邊。', v ? '第二張心電圖也印好，外套摺好了。' : '心電圖夾上板子，外套摺好了。']), () =>
       s === 0 ? G(190, 146, 1.12, chair({ coat: 1 })) + G(470, 158, 1.05, table(270)) + G(428, 118, .92, ecgRoll(), -3) + G(550, 112, .7, cup({ f: .9 })) : s === 1 ? G(446, 86, 1.1, ecgPaper(v ? 'sinus' : 'ste', 280), -4) + G(212, 170, .95, jacketF(), -16) + G(500, 194, .74, cup({ f: .6 }))
         : v ? G(414, 76, 1.05, ecgPaper('sinus', 290), -3) + G(430, 176, 1.05, ecgPaper('sinus', 290), -3) + G(204, 140, .95, jacketF()) : G(428, 124, 1.18, clip('', 0, 1).replace(/<text.*?<\/text>/, '')) + G(428, 118, .92, ecgPaper('ste', 168)) + G(222, 140, 1.05, jacketF())],
-    serotonin: (s, v) => ['bed', pick(s, [`被子推到一旁，${tc('38.5')}。`, '被子掉到床下，杯子倒了，水灑開。', '點滴掛上了，桌上有冰敷袋和摺好的毛巾。']), () =>
-      (s === 1 ? G(182, 54, .95, pillow(2), -8) + G(292, 200, .9, crumple(C.olive), 50) + G(488, 178, .8, puddle(1)) + G(530, 150, .9, cupTipped()) + G(494, 72, .9, thermo(tm('38.5')), -4)
-        : s === 0 ? bedding('mess', C.olive, 1) + G(496, 74, .9, thermo(tm('38.5')), -5) + G(v ? 556 : 550, 164, .78, medBag(v ? C.teal : C.terra), 5) + G(446, 170, .8, cup({ f: .9 }))
+    serotonin: (s, v) => ['bed', pick(s, [`被子推到一旁，${tc(v ? '38.7' : '38.5')}。`, '被子掉到床下，杯子倒了，水灑開。', '點滴掛上了，桌上有冰敷袋和摺好的毛巾。']), () =>
+      (s === 1 ? G(182, 54, .95, pillow(2), -8) + G(292, 200, .9, crumple(C.olive), 50) + G(488, 178, .8, puddle(1)) + G(530, 150, .9, cupTipped()) + G(494, 72, .9, thermo(tm(v ? '38.7' : '38.5')), -4)
+        : s === 0 ? bedding('mess', C.olive, 1) + G(496, 74, .9, thermo(tm(v ? '38.7' : '38.5')), -5) + G(550, 164, .78, medBag(C.terra), 5) + G(446, 170, .8, cup({ f: .9 }))
           : bedding('folded', C.olive) + G(364, 142, 1.1, iv()) + G(500, 84, 1.05, icePack(), -4) + G(506, 176, 1, towel('fold')))],
     edaccept: (s, v) => ['bed', v ? pick(s, [seen ? '血氧機顯示 98，住院單還空著。' : '血氧機放在旁邊，住院單還空著。', '被子摺到床尾，住院單還是空白的。', '血氧機顯示 98，交班單寫好了。']) : pick(s, ['檢傷單寫著 96，血氧機放在旁邊。', '血氧機顯示 89，枕頭立了起來。', '血氧機顯示 94，被子蓋得平平的。']), () =>
       (s === 1 && v ? bedding('folded', C.tealM) : s === 1 ? G(150, 92, .95, pillow(), -82) + G(181, 184, 1, blanket(296, 90, C.tealM)) : s === 2 ? bedding('smooth', C.tealM) : bedding('low', C.tealM))
@@ -243,9 +243,9 @@ const art = (function () {
     sleep: (s, v) => ['bed', pick(s, [v ? '被子掀開了，推車停在床邊，燈還亮著。' : '被子掀開了，推車就停在床邊。', '被子踢到床尾，呼叫鈴放在枕頭上。', '推車不在了，小燈亮著，被子蓋好了。']), (nl) =>
       (s === 2 ? bedding('smooth', '#6f97a0') + G(500, 126, 1.25, nightLight(nl))
         : (v ? P('M640 0L300 0L30 60V150L640 60Z', '#fff2c4', 'opacity=".5"') : '') + (s === 1 ? G(182, 54, .95, pillow(), 8) + G(196, 214, .95, crumple('#6f97a0'), 9) + G(238, 50, .72, bell(), 14) : bedding('mess', '#6f97a0')) + G(490, 138, 1.12, trolley())), s === 2 ? {} : { table: 0 }],
-    nms: (s) => ['bed', pick(s, [`${tc('39.4')}，枕頭濕了，晚餐沒動。`, '枕頭濕了一大片，毛巾揉成一團。', '點滴掛上了，桌上有冰敷袋和毛巾。']), () =>
+    nms: (s, v) => ['bed', pick(s, [`${tc(v ? '38.9' : '39.4')}，枕頭濕了，晚餐沒動。`, '枕頭濕了一大片，毛巾揉成一團。', '點滴掛上了，桌上有冰敷袋和毛巾。']), () =>
       (s === 2 ? bedding('low', C.amber) + G(368, 142, 1.1, iv()) + G(496, 80, 1.05, icePack(), -4) + G(516, 170, 1.05, towel('fold'))
-        : bedding(s ? 'mess' : 'low', C.amber, s + 1) + (s ? '' : G(496, 72, .9, thermo(tm('39.4')), -4)) + G(496, 168, .88, s ? towel('crumple') : tray()))],
+        : bedding(s ? 'mess' : 'low', C.amber, s + 1) + (s ? '' : G(496, 72, .9, thermo(tm(v ? '38.9' : '39.4')), -4)) + G(496, 168, .88, s ? towel('crumple') : tray()))],
     akathisia: (s) => ['floor', pick(s, ['椅子空著，拖鞋停在幾步外。', '椅子挪開了，拖鞋一前一後分得更遠。', '拖鞋擺在椅子旁，桌上有杯溫水。']), (nl) =>
       (s === 0 ? G(170, 144, 1.08, chair()) + G(400, 196, .9, slippers('askew', C.teal), 26) + G(566, 158, 1, table(110)) + G(566, 116, .85, nightLight(nl))
         : s === 1 ? Turn(110, 158, 1.1, chair(), -10) + G(390, 186, .95, slippers('far', C.teal), 10) + G(580, 158, 1, table(100)) + G(580, 116, .85, nightLight(nl))
@@ -292,14 +292,11 @@ const art = (function () {
   };
 
   // 兩個版本只差顏色的床：換一組布料的顏色，不透露診斷
-  const TWO = ['suicide', 'postpartum', 'lithium', 'nms', 'akathisia', 'wardrisk', 'withdraw', 'catatonia', 'panic', 'edaccept', 'sleep'];
-  const SWAP = { [C.tealM]: '#93a3bd', [C.rose]: '#bfa0b5', [C.olive]: '#8fa58c', [C.terraL]: '#b98a78', [C.amber]: '#d9c190', '#7fa0a6': '#a78f9c', '#6f97a0': '#a58d74' };
-  const recolor = s => s.replace(/#[0-9a-f]{6}/g, x => SWAP[x] || x);
   function bed(id, ver, state, opt) {
     night = nightAt(opt && opt.t !== undefined ? opt.t : 300); seen = !!(opt && opt.seen);
     const st = state === 1 || state === 2 ? state : 0, v = ver ? 1 : 0;
     const f = S[id]; if (!f) throw new Error('art.bed: 沒有這一床 ' + id);
-    let [kind, cap, draw, o] = f(st, v); if (v && ["agitate","suicide","dystonia","postpartum","serotonin","lithium","nms","akathisia","withdraw"].includes(id)) {cap='床邊的紀錄夾和水杯。';draw=()=>R(190,95,203,103,6,C.cream)+L('M206 125h122M206 140h94M206 155h110',C.edge,2)+R(429,117,47,64,6,'#d9dfd6');kind='table';o={};} if (v && TWO.includes(id)) { const d0 = draw; draw = nl => recolor(d0(nl)); }
+    let [kind, cap, draw, o] = f(st, v);
     if(!seen)cap=cap.replace(/血氧機顯示 ?\d+/g,"血氧機放在旁邊"); let body = scene(kind, st, draw, o || {});
     if (id === 'leave' && v && st) body = leaveScene(st, draw);
     return { svg: svg(640, 260, cap, body), cap };

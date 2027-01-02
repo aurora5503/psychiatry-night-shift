@@ -5,7 +5,7 @@ const n=+process.argv[2]||4000,s0=+process.argv[3]||0;
 const best=(a,f)=>a.reduce((m,x,i)=>f(x)>f(a[m])?i:m,0);
 const len=(a,sg,skip=()=>false)=>a.reduce((m,x,i)=>skip(i)?m:m<0||sg*x[0].length>sg*a[m][0].length?i:m,-1);
 function work(S,id,m){if(m.len)return blind(S,id,m);const c=S.cases[id],r=S.rec[id];let g=0;while(S.focus===id&&!r.done&&S.t<N.END&&g++<60){
-  if(r.phase==='finding'){N.finding(S,id,m.rush?1:0);continue;}if(r.phase==='look'&&m.nolook){N.next(S,id);continue;}
+  if(r.phase==='finding'){N.finding(S,id,N.found(S,id)[m.rush?1:0]);continue;}if(r.phase==='look'&&m.nolook){N.next(S,id);continue;}
   if(r.phase==='step'){N.step(S,id,m.rush?[4]:c.step.o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0));continue;}
   if(r.phase==='look'){const ks=c.look.map((o,i)=>[o[3],i]).filter(x=>!r.looks.includes(x[1]));
     if(m.rush){if(!r.looks.length){N.look(S,id,ks.find(x=>x[0]==='t')[1]);continue;}N.next(S,id);continue;}
@@ -19,7 +19,7 @@ function work(S,id,m){if(m.len)return blind(S,id,m);const c=S.cases[id],r=S.rec[
 }}
 // 不看內容，每題都挑字最多（或最少）的，檢查字數會不會洩漏答案
 function blind(S,id,m){const c=S.cases[id],r=S.rec[id];let g=0;while(S.focus===id&&!r.done&&S.t<N.END&&g++<60){
-  if(r.phase==='finding'){N.finding(S,id,len(c.keyOpt,m.len));continue;}if(r.phase==='look'){if(r.looks.length<3)N.look(S,id,len(c.look,m.len,i=>r.looks.includes(i)));else N.next(S,id);}
+  if(r.phase==='finding'){N.finding(S,id,len(c.keyOpt,m.len,i=>!N.found(S,id).includes(i)));continue;}if(r.phase==='look'){if(r.looks.length<3)N.look(S,id,len(c.look,m.len,i=>r.looks.includes(i)));else N.next(S,id);}
   else if(r.phase==='talk')N.talk(S,id,len(c.talk.rounds[r.talk].o,m.len));
   else if(r.phase==='judge')N.judge(S,id,len(c.judge.o,m.len,i=>r.judge.includes(i)));
   else if(r.phase==='plan')N.plan(S,id,len(c.plan.o,m.len,i=>r.plan.includes(i)));
